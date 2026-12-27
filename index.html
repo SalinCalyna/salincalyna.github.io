@@ -4,262 +4,112 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Salinthip Keereerat</title>
-<meta name="claude:search" content="Resume website in Thai, English and Turkish: a resume website for a master's degree application. Presents thesis research on reliable IoT networks with an animated pond map where ducks stand for data packets, a results chart, other projects, skills and contact. Also: CV, academic portfolio, personal homepage.">
+<meta name="claude:search" content="Academic CV website in Thai, English and Turkish for a master’s degree application. A formal navy and white page with photo, profile, education, thesis results with two figures, projects, skills and contact. Also: resume, academic portfolio, personal homepage.">
 <meta name="description" content="Resume of Salinthip Keereerat: IoT networks, reliable routing and network simulation. College of Computing, Prince of Songkla University, Phuket Campus.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317635f'/%3E%3Cpath d='M46 22c6-1 10 1 12 4-1 4-6 5-12 4z' fill='%23ff8a3d'/%3E%3Cpath d='M8 34c4 6 10 7 17 6 7-1 12-1 13-5 1-4-2-8-2-13a10 10 0 0 1 20 1c0 7-3 9-3 16 0 12-9 17-23 17C17 56 8 48 8 34z' fill='%23fff'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600&family=Maitree:wght@500;600&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%2312294d'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='white' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@600&family=Sarabun:wght@400;600&family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1d28);--ink:light-dark(#0b2a4a,#e6eff0);--soft:light-dark(#47607a,#a5bac2);--line:light-dark(#d3dde2,#29424f);--pond:light-dark(#17635f,#0e4746);--deep:light-dark(#0f4d4b,#0a3636);--link:light-dark(#0f6661,#7fd0c5);--risk:light-dark(#c4501a,#ff9a57);--beak:#ff8a3d;--mist:light-dark(#e3f0ee,#12303a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1722);--ink:light-dark(#1b2430,#e4e9ef);--navy:light-dark(#12294d,#c9d8ee);--band:light-dark(#12294d,#0b1a33);--soft:light-dark(#55606e,#a3afbd);--line:light-dark(#cfd5dd,#2f3b4a);--link:light-dark(#1d4f91,#8db8f0);--risk:light-dark(#a8322a,#ee8378);--faint:light-dark(#dde2e8,#263242)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Anuphan,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Source Sans 3",Sarabun,system-ui,sans-serif;overflow-x:clip}
 html[data-l=th] body [lang]:not([lang=th]),html[data-l=en] body [lang]:not([lang=en]),html[data-l=tr] body [lang]:not([lang=tr]){display:none}
-.in{max-width:1180px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
-h1,h2,h3,.num{font-family:Maitree,"Noto Serif Thai",Georgia,serif;font-weight:600;line-height:1.25;margin:0;text-wrap:balance}
-h1{font-size:clamp(36px,5.4vw,58px);line-height:1.08}
-h2{font-size:clamp(27px,3.4vw,38px)}
-h3{font-size:22px}
-p{margin:0 0 1em;max-width:66ch}
+.in{max-width:1060px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
+h1,h2,h3{font-family:"Source Serif 4","Noto Serif Thai",Georgia,serif;font-weight:600;line-height:1.3;margin:0;color:var(--navy)}
+h1{font-size:clamp(34px,5vw,50px);line-height:1.12;color:#fff}
+h2{font-size:22px}h3{font-size:20px}
+h4{font-size:17px;font-weight:600;margin:22px 0 2px;color:var(--navy)}
+p{margin:0 0 .8em;max-width:70ch}
 a{color:var(--link);text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:3px solid var(--beak);outline-offset:3px;border-radius:4px}
-
-/* pond */
-.pond{background:var(--pond);color:#fff}
-.pond a{color:#fff}
-.nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:14px}
-.nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
-.nav a:hover{text-decoration:underline}
-.lang{margin-inline-start:auto;display:flex}
-.seg button,.lang button,.pause{font:inherit;color:#fff;background:none;border:1px solid #ffffff80;min-height:44px;padding:6px 16px;cursor:pointer}
-.lang button{padding-inline:12px}
-.seg button:first-child,.lang button:first-child{border-radius:8px 0 0 8px}
-.seg button:last-child,.lang button:last-child{border-radius:0 8px 8px 0}.seg button+button,.lang button+button{border-inline-start:0}
-.pond button[aria-pressed=true]{background:#fff;color:#0b2a4a;border-color:#fff}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:12px 48px}
-.hero .lead{font-size:clamp(18px,1.8vw,21px);line-height:1.6;margin-block:20px 24px}
-.hero .where{color:#d5ebe8;margin:0}
-figure{margin:0}
-#map{display:block;width:100%;height:auto;overflow:visible}
-.ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.seg{display:flex}
-.pause{border-radius:8px}
-.read{display:flex;align-items:center;gap:16px;margin-top:14px}
-.read .num{font-size:46px;line-height:1;flex:none}
-.read p{margin:0;font-size:15px;line-height:1.5;color:#e4f3f1}
-svg text{font-family:Anuphan,"Noto Sans Thai",sans-serif}
-
-section{padding-block:clamp(48px,7vw,88px)}
-.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:20px clamp(24px,5vw,72px)}
-.facts{margin:8px 0 0;padding:0;list-style:none}
-.facts li{padding-block:10px;border-top:1px solid var(--line)}
-#research{border-top:1px solid var(--line)}
-.title{color:var(--soft);margin-block:8px 32px}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,3vw,40px)}
-.steps h3{margin-bottom:6px}
-.chart{margin-block:28px 36px}
-.chart figcaption b{font:600 22px/1.3 Maitree,"Noto Serif Thai",serif;display:block}
-.chart figcaption{color:var(--soft);font-size:15px;margin-bottom:10px}
-.chart figcaption b{color:var(--ink)}
-#plot{display:block;width:100%;height:340px}
-.note{background:var(--mist)}
-.note h2{margin-bottom:16px}
-.links{display:flex;flex-wrap:wrap;gap:4px 28px;margin:24px 0 0;padding:0;list-style:none}
-.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,3vw,40px);margin-top:32px}
-.work svg{display:block;width:100%;height:auto;margin-bottom:16px}
-.work p{margin-block:8px}
-.work .tools{color:var(--soft);font-size:15px}
-.sk{margin:0}
-.sk div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:4px 24px;padding-block:14px;border-top:1px solid var(--line)}
+a:focus-visible,button:focus-visible{outline:3px solid #6fa3e8;outline-offset:3px}
+button{font:inherit;cursor:pointer;min-height:44px;padding:6px 14px;background:none;border:1px solid var(--line);color:var(--link);border-radius:4px}
+header{background:var(--band);color:#fff}
+header a{color:#fff}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 24px;padding-block:10px}
+nav{display:flex;flex-wrap:wrap;gap:0 24px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}nav a:hover{text-decoration:underline}
+.lang{display:flex;gap:4px;margin-inline-start:-10px}
+.lang button{border:0;border-radius:0;padding-inline:10px;color:#c6d3e6}
+.lang button[aria-pressed=true]{color:#fff;font-weight:600;box-shadow:inset 0 -3px #fff}
+.top{display:grid;grid-template-columns:148px minmax(0,1fr) auto;gap:20px 36px;align-items:end;padding-block:32px 44px}
+.top img{display:block;width:148px;height:auto;border:3px solid #fff}
+.latin{font-size:22px;line-height:1.3;margin:6px 0 0}
+.ed{margin:12px 0 0}.ed div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:0 24px;padding-block:6px}.ed dt{font-weight:600}.ed dd{margin:0}
+.role{font-size:20px;line-height:1.5;margin:10px 0 0;color:#dbe5f3}
+address{font-style:normal;color:#dbe5f3}address a{display:block;margin-top:4px}
+section{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:10px 40px;padding-block:34px;border-top:1px solid var(--line);scroll-margin-top:8px}
+section:first-child{border:0}
+section>div>:last-child{margin-bottom:0}
+ul{margin:0;padding-inline-start:1.1em}
+figure{margin:28px 0}
+figcaption{color:var(--soft);font-size:15px;line-height:1.55;margin-top:10px;max-width:78ch}figcaption b{color:var(--ink)}
+#plot{display:block;width:100%;height:330px}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px}.maps svg{display:block;width:100%;height:auto}
+.cap{margin:0 0 6px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}
+.links{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:14px}.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+article+article{margin-top:24px}article p{margin:4px 0}.tools{color:var(--soft);font-size:15px}
+.sk{margin:0}.sk div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:2px 24px;padding-block:10px;border-top:1px solid var(--line)}.sk div:first-child{border:0;padding-top:0}
 .sk dt{font-weight:600}.sk dd{margin:0}.sk dd+dd{color:var(--soft)}
-#skills{padding-top:0}
-footer{background:var(--deep);color:#fff;padding-block:clamp(44px,6vw,72px)}
-footer a{color:#fff;font-weight:600}
-footer .in{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:32px;align-items:end}
-footer h2{margin-bottom:12px}
-@media(max-width:860px){.hero,.two,.steps,.work{grid-template-columns:minmax(0,1fr)}.nav .sec{display:none}.sk div{grid-template-columns:minmax(0,1fr)}.work svg{max-width:420px}footer .in{grid-template-columns:minmax(0,1fr) 96px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pause{display:none}}
-@media print{.nav,.ctl{display:none}body{font-size:11pt}section,.hero{padding-block:14pt}.pond,.note,footer{print-color-adjust:exact;-webkit-print-color-adjust:exact}.steps>*,.work>*,.chart{break-inside:avoid}}
+svg text{font-family:"Source Sans 3",Sarabun,sans-serif}
+.sk dd:last-child:nth-child(2){grid-column:span 2}li+li{margin-top:4px}
+@media(max-width:760px){.sk dd:last-child:nth-child(2){grid-column:auto}.top,section,.sk div,.ed div{grid-template-columns:minmax(0,1fr)}.top{padding-block:24px 32px}}
+@media(max-width:520px){.maps{grid-template-columns:minmax(0,1fr)}}
+@page{margin:15mm}
+@media print{:root{color-scheme:light!important}body{font-size:10.5pt;line-height:1.45}.bar,button{display:none!important}.in{padding-inline:0;max-width:none}header{background:none;color:#1b2430;border-bottom:2px solid #12294d}h1{color:#12294d;font-size:26pt}.role,address,header a{color:#1b2430}.top{grid-template-columns:28mm minmax(0,1fr) auto;padding-block:0 10pt}.top img{width:28mm;border:0}.ed div{grid-template-columns:3fr 9fr}section{grid-template-columns:minmax(0,2fr) minmax(0,9fr);padding-block:12pt;gap:4pt 18pt}.sk div{grid-template-columns:3fr 5fr 4fr}figure{margin:12pt 0}figure,article,.sk div{break-inside:avoid}h2,h3,h4{break-after:avoid}h2{font-size:13pt}h3{font-size:12.5pt}h4{font-size:10.5pt;margin-top:10pt}.maps{grid-template-columns:1fr 1fr}.maps svg{max-width:62mm}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="duck" viewBox="-40 -58 90 66" overflow="visible"><g stroke="#0b2a4a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M27 -40C33 -41 40 -39 43 -36C43 -32 35 -30 26 -31Z" fill="#ff8a3d"/><path d="M-34 -25C-29 -19 -22 -17 -13 -18C-4 -19 5 -18 8 -23C10 -27 6 -32 6 -39C6 -48 12 -53 19 -53C27 -53 32 -47 31 -39C30 -31 26 -28 27 -19C28 -5 17 3 -2 3C-22 3 -33 -8 -34 -25Z" fill="#fff"/><path d="M-20 -11C-14 -3 1 -3 8 -13" fill="none" stroke="#9fb4c8"/></g><circle cx="22" cy="-43" r="2.8" fill="#0b2a4a"/></symbol></svg>
-
-<header class="pond">
-<div class="in">
-<nav class="nav" aria-label="Main">
-<a class="sec" href="#research"><span lang="th">วิทยานิพนธ์</span><span lang="en">Thesis</span><span lang="tr">Tez</span></a>
-<a class="sec" href="#projects"><span lang="th">โปรเจกต์อื่น</span><span lang="en">Other projects</span><span lang="tr">Diğer projeler</span></a>
-<a class="sec" href="#skills"><span lang="th">ทักษะ</span><span lang="en">Skills</span><span lang="tr">Beceriler</span></a>
-<a class="sec" href="#contact"><span lang="th">ติดต่อ</span><span lang="en">Contact</span><span lang="tr">İletişim</span></a>
-<div class="lang" role="group" aria-label="Language / ภาษา / Dil"><button id="l-th" aria-pressed="true">ไทย</button><button id="l-en" aria-pressed="false">English</button><button id="l-tr" aria-pressed="false">Türkçe</button></div>
-</nav>
-<div class="hero">
-<div>
-<h1>Salinthip Keereerat</h1>
-<p class="lead" lang="th">ศึกษาว่าเครือข่าย IoT ทำข้อมูลหายตรงไหน และจะเลือกเส้นทางอย่างไรให้ข้อมูลไปถึงปลายทาง กำลังสมัครเรียนต่อระดับปริญญาโทเพื่อทำวิจัยด้านนี้ต่อ</p>
-<p class="lead" lang="en">I study where IoT networks lose data, and how better routing gets it home. I am applying for a master’s degree to continue this research.</p><p class="lead" lang="tr">IoT ağlarının verileri nerede kaybettiğini ve daha iyi yönlendirmenin bu verileri hedefe nasıl ulaştırabileceğini araştırıyorum. Bu araştırmayı sürdürmek için yüksek lisans programlarına başvuruyorum.</p>
-<p class="where" lang="th">วิทยาลัยการคอมพิวเตอร์<br>มหาวิทยาลัยสงขลานครินทร์ วิทยาเขตภูเก็ต</p>
-<p class="where" lang="en">College of Computing<br>Prince of Songkla University, Phuket Campus</p><p class="where" lang="tr">Bilgisayar Fakültesi (College of Computing)<br>Prince of Songkla Üniversitesi, Phuket Kampüsü, Tayland</p>
-</div>
-<figure>
-<svg id="map" viewBox="-6 -14 262 264" role="img" aria-label="Map of 30 sensors and one gateway from a simulation run. Ducks, standing for data packets, swim from sensor to sensor towards the gateway. Three relays lose half of what passes through them."></svg>
-<div class="ctl">
-<div class="seg" role="group" aria-label="Routing / วิธีเลือกเส้นทาง"><button id="r-static" aria-pressed="true"><span lang="th">ทางสั้นที่สุด</span><span lang="en">Shortest path</span><span lang="tr">En kısa yol</span></button><button id="r-riskaware" aria-pressed="false"><span lang="th">เลี่ยงจุดเสี่ยง</span><span lang="en">Avoid risky relays</span><span lang="tr">Riskli düğümlerden kaçın</span></button></div>
-<button class="pause" id="pause" aria-pressed="false"><span lang="th">หยุดภาพ</span><span lang="en">Pause</span><span lang="tr">Duraklat</span></button>
-</div>
-<figcaption class="read"><span class="num" id="pct" aria-live="polite">76.8%</span>
-<p lang="th">ของแพ็กเก็ตไปถึงเกตเวย์ เป็ดแต่ละตัวคือแพ็กเก็ตหนึ่งชุด ว่ายตามเส้นทางจริงจากการจำลองใน ns-3 หนึ่งรอบ</p>
-<p lang="en">of packets reached the gateway. Each duck is a data packet, swimming a route recorded in one of my ns-3 simulation runs.</p><p lang="tr">oranında paket ağ geçidine ulaştı. Her ördek bir veri paketidir ve ns-3 simülasyonlarımdan birinde kaydedilen gerçek bir rotada yüzer.</p></figcaption>
-</figure>
-</div>
-</div>
-</header>
-
-<main>
-<section id="about"><div class="in two">
-<h2><span lang="th">เกี่ยวกับฉัน</span><span lang="en">About me</span><span lang="tr">Hakkımda</span></h2>
-<div>
-<div lang="th"><p>งานวิจัยหลักคือเครือข่ายคอมพิวเตอร์ โดยใช้การจำลองเครือข่ายเซนเซอร์ไร้สายเพื่อหาว่าข้อมูลหายเพราะอะไร แล้วทดสอบว่าวิธีเลือกเส้นทางแบบใดช่วยได้จริง</p><p>นอกจากงานวิจัย ยังเคยทำแล็บด้านวิทยาการเข้ารหัส และพัฒนาเว็บแอปทั้งส่วนหน้าและส่วนหลัง</p></div>
-<div lang="en"><p>My main research is in computer networks. I simulate wireless sensor networks to find out why data goes missing, then test which routing methods really help.</p><p>Beyond research, I have worked through applied cryptography labs and built full-stack web applications.</p></div><div lang="tr"><p>Asıl araştırma alanım bilgisayar ağları. Verilerin neden kaybolduğunu bulmak için kablosuz sensör ağlarını simüle ediyor, ardından hangi yönlendirme yöntemlerinin gerçekten işe yaradığını sınıyorum.</p><p>Araştırmanın yanı sıra uygulamalı kriptografi laboratuvarları tamamladım ve ön yüzden arka yüze web uygulamaları geliştirdim.</p></div>
-<ul class="facts">
-<li><span lang="th">เครือข่าย IoT และเครือข่ายเมชไร้สาย</span><span lang="en">IoT and wireless mesh networks</span><span lang="tr">IoT ve kablosuz örgü (mesh) ağlar</span></li>
-<li><span lang="th">การเลือกเส้นทางที่เชื่อถือได้</span><span lang="en">Reliable routing</span><span lang="tr">Güvenilir yönlendirme</span></li>
-<li><span lang="th">การจำลองเครือข่ายและการทดลองที่ทำซ้ำได้</span><span lang="en">Network simulation and reproducible experiments</span><span lang="tr">Ağ simülasyonu ve tekrarlanabilir deneyler</span></li>
-</ul>
-</div>
-</div></section>
-
-<section id="research"><div class="in">
-<h2><span lang="th">วิทยานิพนธ์: ทำให้เครือข่าย IoT เชื่อถือได้</span><span lang="en">Thesis: keeping IoT networks reliable</span><span lang="tr">Tez: IoT ağlarını güvenilir kılmak</span></h2>
-<p class="title">Analysis of Gateway-Centric IoT Wireless Mesh Networks Using NS-3</p>
-<div class="steps">
-<div><h3><span lang="th">ปัญหา</span><span lang="en">The problem</span><span lang="tr">Sorun</span></h3>
-<p lang="th">เซนเซอร์ทุกตัวส่งข้อมูลไปที่เกตเวย์เดียว โดยฝากส่งต่อผ่านเซนเซอร์ตัวอื่น ถ้าจุดส่งต่อไม่กี่ตัวทำข้อมูลหาย เซนเซอร์ทุกตัวที่อยู่ข้างหลังก็เสียข้อมูลไปด้วย</p>
-<p lang="en">Every sensor sends its data to one gateway by passing it through other sensors. When a few of those relays lose packets, every sensor behind them loses data too.</p><p lang="tr">Her sensör, verisini diğer sensörler üzerinden aktararak tek bir ağ geçidine gönderir. Bu aktarıcı düğümlerden birkaçı paket kaybettiğinde arkalarındaki tüm sensörler de veri kaybeder.</p></div>
-<div><h3><span lang="th">สิ่งที่ทำ</span><span lang="en">What I did</span><span lang="tr">Ne yaptım</span></h3>
-<p lang="th">เปรียบเทียบวิธีเลือกเส้นทาง 4 แบบบนเครือข่าย Wi-Fi 6 ในโปรแกรมจำลอง ns-3 ทุกแบบใช้ตำแหน่งเซนเซอร์ ปริมาณข้อมูล และจุดเสี่ยงชุดเดียวกัน</p>
-<p lang="en">I compared four routing methods on simulated Wi-Fi 6 networks in ns-3. Each method faced the same sensor positions, traffic and unreliable relays.</p><p lang="tr">ns-3 ile simüle edilen Wi-Fi 6 ağlarında dört yönlendirme yöntemini karşılaştırdım. Her yöntem aynı sensör konumları, aynı trafik ve aynı güvenilmez düğümlerle sınandı.</p></div>
-<div><h3><span lang="th">สิ่งที่พบ</span><span lang="en">What I found</span><span lang="tr">Ne buldum</span></h3>
-<p lang="th">เมื่อมีจุดเสี่ยง 3 จุด การเลี่ยงจุดเสี่ยงส่งข้อมูลถึงมากกว่าเส้นทางแบบคงที่ 23.18 จุดเปอร์เซ็นต์ (95% CI 19.81 ถึง 26.54) โดยค่าหน่วงเวลาที่เปอร์เซ็นไทล์ 95 เพิ่มขึ้น 4.1 ถึง 9.1 มิลลิวินาที</p>
-<p lang="en">With three risky relays, avoiding them delivered 23.18 percentage points more than static routing (95% CI 19.81 to 26.54). The 95th-percentile delay rose by 4.1 to 9.1 ms.</p><p lang="tr">Üç riskli düğüm varken bu düğümlerden kaçınmak, statik yönlendirmeye göre 23,18 yüzde puanı daha fazla paket ulaştırdı (%95 GA 19,81 ile 26,54 arası). 95. yüzdelik gecikme 4,1 ile 9,1 ms arasında arttı.</p></div>
-</div>
-<figure class="chart">
-<figcaption><b><span lang="th">เลี่ยงจุดเสี่ยงแล้ว ข้อมูลแทบไม่หาย</span><span lang="en">Avoiding risky relays keeps almost every packet</span><span lang="tr">Riskli düğümlerden kaçınınca neredeyse hiç paket kaybolmuyor</span></b><span lang="th">ร้อยละของแพ็กเก็ตที่ส่งถึง เซนเซอร์ 30 ตัว ค่าเฉลี่ยจาก 10 รอบ แกนตั้งเริ่มที่ 70%</span><span lang="en">Share of packets delivered, 30 sensors, mean of 10 runs. The vertical axis starts at 70%.</span><span lang="tr">Ulaştırılan paketlerin oranı, 30 sensör, 10 çalıştırmanın ortalaması. Dikey eksen %70’ten başlar.</span></figcaption>
-<svg id="plot" role="img" aria-label="Packets delivered with 0, 1, 2 and 3 risky relays. Risk-aware: 99.7, 99.7, 99.5, 99.5 percent. AODV: 100.0, 98.0, 96.9, 94.5. OLSR: 100.0, 97.9, 96.0, 93.9. Static: 99.7, 89.2, 81.5, 76.3."></svg>
-</figure>
-<div class="two">
-<h3><span lang="th">ข้อจำกัดของผลนี้</span><span lang="en">Limits of this result</span><span lang="tr">Bu sonucun sınırları</span></h3>
-<div><p lang="th">ตัวเลขนี้คือกรณีที่ดีที่สุดของวิธีเลี่ยงจุดเสี่ยง เพราะในการจำลองเราเตอร์รู้ล่วงหน้าว่าจุดไหนเสี่ยง และจุดเสี่ยงถูกวางไว้บนจุดที่เส้นทางแบบคงที่พึ่งพามากที่สุด งานขั้นต่อไปคือให้เครือข่ายวัดความเสี่ยงได้เอง</p>
-<p lang="en">This is a best case for risk-aware routing. The simulated router already knows which relays are risky, and those relays are the ones static routing depends on most. The next step is a network that measures the risk itself.</p><p lang="tr">Bu, riskten kaçınan yönlendirme için en iyi durumdur. Simülasyondaki yönlendirici hangi düğümlerin riskli olduğunu önceden bilir ve bu düğümler statik yönlendirmenin en çok bağlı olduğu düğümlerdir. Sonraki adım, riski kendisi ölçebilen bir ağdır.</p>
-<ul class="links">
-<li><a href="https://salincalyna.github.io/-iot-network-performance-ns3/site/index.html"><span lang="th">เปิดแดชบอร์ดผลวิจัย</span><span lang="en">Open the results dashboard</span><span lang="tr">Sonuç panosunu aç</span></a></li>
-<li><a href="https://github.com/SalinCalyna/-iot-network-performance-ns3"><span lang="th">โค้ดและวิธีวิจัยบน GitHub</span><span lang="en">Code and methodology on GitHub</span><span lang="tr">GitHub’da kod ve yöntem</span></a></li>
-</ul></div>
-</div>
-</div></section>
-
-<section class="note"><div class="in two">
-<h2><span lang="th">ข้อมูลที่หายไป กลับเป็นความผิดพลาดของการจำลอง</span><span lang="en">The missing packets were the simulator’s fault</span><span lang="tr">Kayıp paketlerin nedeni simülasyonun kendisiydi</span></h2>
-<div lang="th"><p>ในการศึกษาชุดแรกบน IEEE 802.11b มีแพ็กเก็ตหายจำนวนมากที่เครื่องมือวัดอธิบายไม่ได้ เมื่อไล่หาสาเหตุ พบว่าเซนเซอร์ทุกตัวเริ่มส่งพร้อมกันพอดี คำขอ ARP (การถามที่อยู่ของเครื่องปลายทาง) จึงชนกัน และแพ็กเก็ตที่รออยู่ถูกทิ้งโดยไม่ถูกนับ</p><p>จึงแก้การตั้งค่า รันการทดลองหลักใหม่ และระบุในงานอย่างเปิดเผยว่าข้อสรุปเดิมข้อใดใช้ไม่ได้แล้ว</p></div>
-<div lang="en"><p>In my first study, on IEEE 802.11b, many packets vanished without explanation. I traced most of them to a simulation artifact: every sensor started sending at the same instant, their address requests (ARP) collided, and the packets waiting on them were dropped uncounted.</p><p>I fixed the setup, re-ran the core experiments, and marked openly which of my earlier conclusions no longer held.</p></div><div lang="tr"><p>IEEE 802.11b üzerindeki ilk çalışmamda birçok paket açıklanamayan biçimde kayboldu. Kaybın büyük bölümünün simülasyondan kaynaklandığını buldum: Bütün sensörler aynı anda göndermeye başlıyor, adres istekleri (ARP) çakışıyor ve bekleyen paketler sayılmadan atılıyordu.</p><p>Kurulumu düzelttim, temel deneyleri yeniden çalıştırdım ve önceki sonuçlarımdan hangilerinin artık geçerli olmadığını açıkça belirttim.</p></div>
-</div></section>
-
-<section id="projects"><div class="in">
-<h2><span lang="th">โปรเจกต์อื่น</span><span lang="en">Other projects</span><span lang="tr">Diğer projeler</span></h2>
-<div class="work">
-<article>
-<svg viewBox="0 0 360 180" aria-hidden="true" id="ecb"></svg>
-<h3><a href="https://github.com/SalinCalyna/Com-Security">Computer Security Labs</a></h3>
-<p lang="th">แก้โจทย์วิทยาการเข้ารหัสด้วย Python เช่น ถอดข้อความจาก one-time pad ที่ใช้กุญแจซ้ำ ตรวจหาบล็อกซ้ำใน AES-ECB โจมตี double DES แบบ meet-in-the-middle และยืนยันความถูกต้องของข้อความด้วย HMAC และ AES-GCM</p>
-<p lang="en">Cryptography challenges solved in Python: breaking a reused one-time pad, spotting repeated blocks in AES-ECB, a meet-in-the-middle attack on double DES, and message authentication with HMAC and AES-GCM.</p><p lang="tr">Python ile çözülen kriptografi problemleri: anahtarı yeniden kullanılan one-time pad’i kırma, AES-ECB’de tekrarlanan blokları bulma, double DES’e ortada buluşma saldırısı, HMAC ve AES-GCM ile mesaj doğrulama.</p>
-<p class="tools">Python, PyCryptodome, pwntools</p>
-</article>
-<article>
-<svg viewBox="0 0 360 180" aria-hidden="true"><rect width="360" height="180" rx="6" fill="#f3b63f"/><path d="M96 62h20l14 62h92l16-44H121" fill="none" stroke="#0b2a4a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><circle cx="143" cy="144" r="9" fill="#0b2a4a"/><circle cx="210" cy="144" r="9" fill="#0b2a4a"/><g fill="#fff" stroke="#0b2a4a" stroke-width="4" stroke-linejoin="round"><path d="M146 80V36l16 13h28l16-13v44z"/></g><g fill="#0b2a4a"><circle cx="165" cy="62" r="3.5"/><circle cx="187" cy="62" r="3.5"/><path d="M172 69h8l-4 5z"/></g><path d="M150 66h-16M150 72l-15 4M202 66h16M202 72l15 4" stroke="#0b2a4a" stroke-width="2.5" stroke-linecap="round"/></svg>
-<h3><a href="https://github.com/SalinCalyna/meo-tailtreats">Meo Tailtreats</a></h3>
-<p lang="th">ร้านขายของสัตว์เลี้ยงออนไลน์ มีระบบค้นหาสินค้า ตะกร้าสินค้า หน้าผู้ดูแลสำหรับจัดการสินค้า และบัญชีผู้ใช้ที่เก็บรหัสผ่านแบบ hash</p>
-<p lang="en">An online pet shop with product search, a shopping cart, an admin page for managing products, and user accounts with hashed passwords.</p><p lang="tr">Ürün arama, alışveriş sepeti, ürün yönetimi için yönetici sayfası ve parolaları hash’lenerek saklanan kullanıcı hesapları olan bir çevrimiçi evcil hayvan mağazası.</p>
-<p class="tools">Next.js, TypeScript, Prisma, SQLite, Tailwind CSS</p>
-</article>
-<article>
-<svg viewBox="0 0 360 180" aria-hidden="true"><rect width="360" height="180" rx="6" fill="#7a2f4d"/><g fill="#fff6e8" stroke="#0b2a4a" stroke-width="3"><rect x="98" y="38" width="66" height="108" rx="6" transform="rotate(-12 131 92)"/><rect x="196" y="38" width="66" height="108" rx="6" transform="rotate(12 229 92)"/><rect x="147" y="28" width="66" height="112" rx="6"/></g><g transform="rotate(-12 131 92)"><path d="M141 70a24 24 0 1 0 0 44a18 18 0 0 1 0-44z" fill="#7a2f4d"/></g><g transform="rotate(12 229 92)"><path d="M229 64l7 20 21 1-17 13 6 20-17-12-17 12 6-20-17-13 21-1z" fill="#7a2f4d"/></g><circle cx="180" cy="84" r="14" fill="#f3a63f"/><path d="M180 56v9M180 103v9M152 84h9M199 84h9M160 64l6 6M194 98l6 6M200 64l-6 6M166 98l-6 6" stroke="#f3a63f" stroke-width="4" stroke-linecap="round"/></svg>
-<h3><a href="https://github.com/SalinCalyna/Salina-Tarot">Salina Tarot</a></h3>
-<p lang="th">เว็บแอปไพ่ทาโรต์พร้อมภาพประกอบ ใช้ได้ 3 ภาษา คือ ไทย ฝรั่งเศส และตุรกี มีไพ่ครบ 78 ใบ ไพ่ประจำวัน และบันทึกประวัติการเปิดไพ่ <a href="https://salincalyna.github.io/Salina-Tarot/">ลองเล่นในเบราว์เซอร์</a></p>
-<p lang="en">An illustrated tarot web app in Thai, French and Turkish, with a 78-card deck, a daily card and a saved reading history. <a href="https://salincalyna.github.io/Salina-Tarot/">Try it in your browser</a>.</p><p lang="tr">Tayca, Fransızca ve Türkçe kullanılabilen resimli bir tarot web uygulaması. 78 kartlık deste, günün kartı ve kayıtlı açılım geçmişi içerir. <a href="https://salincalyna.github.io/Salina-Tarot/">Tarayıcıda dene</a>.</p>
-<p class="tools">JavaScript, HTML, CSS, SVG</p>
-</article>
-</div>
-</div></section>
-
-<section id="skills"><div class="in two">
-<h2><span lang="th">ทักษะ และงานที่ได้ใช้จริง</span><span lang="en">Skills, and where I used them</span><span lang="tr">Beceriler ve kullandığım yerler</span></h2>
-<dl class="sk">
+<header><div class="in">
+<div class="bar"><nav aria-label="Main"><a href="#education"><span lang="th">การศึกษา</span><span lang="en">Education</span><span lang="tr">Eğitim</span></a><a href="#research"><span lang="th">งานวิจัย</span><span lang="en">Research</span><span lang="tr">Araştırma</span></a><a href="#projects"><span lang="th">โครงงาน</span><span lang="en">Projects</span><span lang="tr">Projeler</span></a><a href="#skills"><span lang="th">ทักษะ</span><span lang="en">Skills</span><span lang="tr">Beceriler</span></a><a href="#contact"><span lang="th">ติดต่อ</span><span lang="en">Contact</span><span lang="tr">İletişim</span></a></nav>
+<div class="lang" role="group" aria-label="Language / ภาษา / Dil"><button id="l-th">ไทย</button><button id="l-en">English</button><button id="l-tr">Türkçe</button></div></div>
+<div class="top"><img src="photo.jpg" width="480" height="600" alt="Salinthip Keereerat"><div><h1><span lang="th">สลิลทิพย์ คีรีรัตน์</span><span lang="en">Salinthip Keereerat</span><span lang="tr">Salinthip Keereerat</span></h1><p class="latin" lang="th">Salinthip Keereerat</p>
+<p class="role" lang="th">ผู้สมัครเข้าศึกษาต่อระดับปริญญาโท ด้านเครือข่ายคอมพิวเตอร์และ IoT</p><p class="role" lang="en">Master’s degree applicant in computer networks and IoT</p><p class="role" lang="tr">Bilgisayar ağları ve IoT alanında yüksek lisans adayı</p></div>
+<address><span lang="th">วิทยาลัยการคอมพิวเตอร์<br>มหาวิทยาลัยสงขลานครินทร์<br>วิทยาเขตภูเก็ต</span><span lang="en">College of Computing<br>Prince of Songkla University<br>Phuket Campus, Thailand</span><span lang="tr">Bilgisayar Fakültesi (College of Computing)<br>Prince of Songkla Üniversitesi<br>Phuket Kampüsü, Tayland</span><a href="https://github.com/SalinCalyna">github.com/SalinCalyna</a></address></div>
+</div></header>
+<main class="in">
+<section id="profile"><h2><span lang="th">ประวัติโดยย่อ</span><span lang="en">Profile</span><span lang="tr">Profil</span></h2><div><p lang="th">ทำวิจัยด้านเครือข่ายคอมพิวเตอร์ โดยจำลองเครือข่ายเซนเซอร์ไร้สายเพื่อวิเคราะห์สาเหตุที่ข้อมูลสูญหาย และประเมินวิธีเลือกเส้นทางที่ช่วยเพิ่มความน่าเชื่อถือ มีประสบการณ์เพิ่มเติมด้านวิทยาการเข้ารหัสประยุกต์และการพัฒนาเว็บแอปพลิเคชัน</p><p lang="en">My research is in computer networks. I simulate wireless sensor networks to analyse why data is lost and to evaluate routing methods that make delivery more reliable. I also have experience in applied cryptography and full-stack web development.</p><p lang="tr">Araştırma alanım bilgisayar ağlarıdır. Veri kaybının nedenlerini incelemek ve iletimi daha güvenilir kılan yönlendirme yöntemlerini değerlendirmek için kablosuz sensör ağlarını simüle ediyorum. Uygulamalı kriptografi ve web uygulaması geliştirme alanlarında da deneyimim var.</p><p lang="th">มีความประสงค์จะศึกษาต่อระดับปริญญาโท เพื่อทำวิจัยด้านเครือข่าย IoT ที่เชื่อถือได้อย่างต่อเนื่อง</p><p lang="en">I am applying for a master’s degree to continue research on dependable IoT networks.</p><p lang="tr">Güvenilir IoT ağları üzerine araştırmalarımı sürdürmek için yüksek lisans programlarına başvuruyorum.</p></div></section>
+<section id="interests"><h2><span lang="th">ความสนใจด้านวิจัย</span><span lang="en">Research interests</span><span lang="tr">Araştırma ilgi alanları</span></h2><div><ul><li><span lang="th">เครือข่าย IoT และเครือข่ายเมชไร้สาย</span><span lang="en">IoT and wireless mesh networks</span><span lang="tr">IoT ve kablosuz örgü (mesh) ağlar</span></li><li><span lang="th">การเลือกเส้นทางที่เชื่อถือได้</span><span lang="en">Reliable routing</span><span lang="tr">Güvenilir yönlendirme</span></li><li><span lang="th">การจำลองเครือข่ายและการทดลองที่ทำซ้ำได้</span><span lang="en">Network simulation and reproducible experiments</span><span lang="tr">Ağ simülasyonu ve tekrarlanabilir deneyler</span></li></ul></div></section>
+<section id="education"><h2><span lang="th">การศึกษา</span><span lang="en">Education</span><span lang="tr">Eğitim</span></h2><div><h3><span lang="th">ปริญญาตรี สาขาวิชาวิศวกรรมดิจิทัล (หลักสูตรนานาชาติ)</span><span lang="en">Bachelor’s degree in Digital Engineering (International Program)</span><span lang="tr">Dijital Mühendislik lisans programı (uluslararası program)</span></h3><p class="tools" lang="th">วิทยาลัยการคอมพิวเตอร์ มหาวิทยาลัยสงขลานครินทร์ วิทยาเขตภูเก็ต</p><p class="tools" lang="en">College of Computing, Prince of Songkla University, Phuket Campus</p><p class="tools" lang="tr">College of Computing, Prince of Songkla Üniversitesi, Phuket Kampüsü</p><dl class="ed"><div><dt><span lang="th">สถานะ</span><span lang="en">Status</span><span lang="tr">Durum</span></dt><dd><span lang="th">กำลังศึกษา เข้าศึกษาเดือนสิงหาคม 2566 คาดว่าจะสำเร็จการศึกษาปี 2570</span><span lang="en">In progress. Admitted August 2023, expected to graduate in 2027</span><span lang="tr">Devam ediyor. Giriş: Ağustos 2023, beklenen mezuniyet: 2027</span></dd></div><div><dt><span lang="th">เกรดเฉลี่ยสะสม</span><span lang="en">Cumulative GPA</span><span lang="tr">Genel not ortalaması</span></dt><dd><span lang="th">3.16 จาก 4.00 (ใบแสดงผลการศึกษา ณ วันที่ 4 กันยายน 2569)</span><span lang="en">3.16 out of 4.00 (transcript of 4 September 2026)</span><span lang="tr">4,00 üzerinden 3,16 (4 Eylül 2026 tarihli not belgesi)</span></dd></div><div><dt><span lang="th">รายวิชาที่เกี่ยวข้อง</span><span lang="en">Relevant courses</span><span lang="tr">İlgili dersler</span></dt><dd><span lang="th">เครือข่ายคอมพิวเตอร์และการจัดการ, การสื่อสารข้อมูลและเครือข่าย, อินเทอร์เน็ตของสรรพสิ่ง, ความมั่นคงและการจัดการเครือข่าย, สถิติและความน่าจะเป็น</span><span lang="en">Computer Networks and Management, Data Communications and Networking, Internet of Things, Network Security and Management, Statistics and Probability</span><span lang="tr">Bilgisayar Ağları ve Yönetimi, Veri İletişimi ve Ağlar, Nesnelerin İnterneti, Ağ Güvenliği ve Yönetimi, İstatistik ve Olasılık</span></dd></div></dl></div></section>
+<section id="research"><h2><span lang="th">งานวิจัยวิทยานิพนธ์</span><span lang="en">Thesis research</span><span lang="tr">Tez araştırması</span></h2><div><h3>Analysis of Gateway-Centric IoT Wireless Mesh Networks Using NS-3</h3><h4><span lang="th">ปัญหาวิจัย</span><span lang="en">Problem</span><span lang="tr">Sorun</span></h4><p lang="th">เซนเซอร์ทุกตัวส่งข้อมูลไปที่เกตเวย์เดียว โดยฝากส่งต่อผ่านเซนเซอร์ตัวอื่น ถ้าจุดส่งต่อไม่กี่ตัวทำข้อมูลหาย เซนเซอร์ทุกตัวที่อยู่ข้างหลังก็เสียข้อมูลไปด้วย</p>
+<p lang="en">Every sensor sends its data to one gateway by passing it through other sensors. When a few of those relays lose packets, every sensor behind them loses data too.</p><p lang="tr">Her sensör, verisini diğer sensörler üzerinden aktararak tek bir ağ geçidine gönderir. Bu aktarıcı düğümlerden birkaçı paket kaybettiğinde arkalarındaki tüm sensörler de veri kaybeder.</p><h4><span lang="th">วิธีการ</span><span lang="en">Method</span><span lang="tr">Yöntem</span></h4><p lang="th">เปรียบเทียบวิธีเลือกเส้นทาง 4 แบบบนเครือข่าย Wi-Fi 6 ในโปรแกรมจำลอง ns-3 ทุกแบบใช้ตำแหน่งเซนเซอร์ ปริมาณข้อมูล และจุดเสี่ยงชุดเดียวกัน</p>
+<p lang="en">I compared four routing methods on simulated Wi-Fi 6 networks in ns-3. Each method faced the same sensor positions, traffic and unreliable relays.</p><p lang="tr">ns-3 ile simüle edilen Wi-Fi 6 ağlarında dört yönlendirme yöntemini karşılaştırdım. Her yöntem aynı sensör konumları, aynı trafik ve aynı güvenilmez düğümlerle sınandı.</p><h4><span lang="th">ผลการวิจัย</span><span lang="en">Results</span><span lang="tr">Bulgular</span></h4><p lang="th">เมื่อมีจุดเสี่ยง 3 จุด การเลี่ยงจุดเสี่ยงส่งข้อมูลถึงมากกว่าเส้นทางแบบคงที่ 23.18 จุดเปอร์เซ็นต์ (95% CI 19.81 ถึง 26.54) โดยค่าหน่วงเวลาที่เปอร์เซ็นไทล์ 95 เพิ่มขึ้น 4.1 ถึง 9.1 มิลลิวินาที</p>
+<p lang="en">With three risky relays, avoiding them delivered 23.18 percentage points more than static routing (95% CI 19.81 to 26.54). The 95th-percentile delay rose by 4.1 to 9.1 ms.</p><p lang="tr">Üç riskli düğüm varken bu düğümlerden kaçınmak, statik yönlendirmeye göre 23,18 yüzde puanı daha fazla paket ulaştırdı (%95 GA 19,81 ile 26,54 arası). 95. yüzdelik gecikme 4,1 ile 9,1 ms arasında arttı.</p><figure><svg id="plot" role="img" aria-label="Packets delivered with 0, 1, 2 and 3 risky relays. Risk-aware: 99.7, 99.7, 99.5, 99.5 percent. AODV: 100.0, 98.0, 96.9, 94.5. OLSR: 100.0, 97.9, 96.0, 93.9. Static: 99.7, 89.2, 81.5, 76.3."></svg>
+<figcaption><span lang="th"><b>รูปที่ 1</b> ร้อยละของแพ็กเก็ตที่ส่งถึงเมื่อจำนวนจุดเสี่ยงเพิ่มขึ้น เซนเซอร์ 30 ตัว ค่าเฉลี่ยจาก 10 รอบ แกนตั้งเริ่มที่ 70%</span><span lang="en"><b>Figure 1.</b> Share of packets delivered as risky relays are added. 30 sensors, mean of 10 runs. The vertical axis starts at 70%.</span><span lang="tr"><b>Şekil 1.</b> Riskli düğüm sayısı arttıkça ulaştırılan paketlerin oranı. 30 sensör, 10 çalıştırmanın ortalaması. Dikey eksen %70’ten başlar.</span></figcaption></figure>
+<figure><div class="maps"><div><p class="cap"><b><span lang="th">เส้นทางแบบคงที่</span><span lang="en">Static routing</span><span lang="tr">Statik yönlendirme</span></b> <span id="p-static"></span></p><svg id="m-static" viewBox="-8 -4 256 256" aria-hidden="true"></svg></div><div><p class="cap"><b><span lang="th">เส้นทางที่เลี่ยงจุดเสี่ยง</span><span lang="en">Risk-aware routing</span><span lang="tr">Riskten kaçınan yönlendirme</span></b> <span id="p-riskaware"></span></p><svg id="m-riskaware" viewBox="-8 -4 256 256" aria-hidden="true"></svg></div></div>
+<figcaption><span lang="th"><b>รูปที่ 2</b> เส้นทางที่ใช้จริงในการจำลองหนึ่งรอบ วงกลมใหญ่คือเกตเวย์ วงกลมสีแดงคือจุดเสี่ยงซึ่งทำแพ็กเก็ตที่ส่งต่อหายครึ่งหนึ่ง ตัวเลขคือร้อยละของแพ็กเก็ตที่ส่งถึงในรอบนั้น</span><span lang="en"><b>Figure 2.</b> Routes used in one simulation run. The large circle is the gateway. Red circles are risky relays, which lose half of the packets they forward. Percentages are packets delivered in that run.</span><span lang="tr"><b>Şekil 2.</b> Bir simülasyon çalıştırmasında kullanılan rotalar. Büyük daire ağ geçididir. Kırmızı daireler, ilettikleri paketlerin yarısını kaybeden riskli düğümlerdir. Yüzdeler, o çalıştırmada ulaştırılan paketleri gösterir.</span></figcaption></figure><h4><span lang="th">ข้อจำกัด</span><span lang="en">Limitations</span><span lang="tr">Sınırlılıklar</span></h4><p lang="th">ตัวเลขนี้คือกรณีที่ดีที่สุดของวิธีเลี่ยงจุดเสี่ยง เพราะในการจำลองเราเตอร์รู้ล่วงหน้าว่าจุดไหนเสี่ยง และจุดเสี่ยงถูกวางไว้บนจุดที่เส้นทางแบบคงที่พึ่งพามากที่สุด งานขั้นต่อไปคือให้เครือข่ายวัดความเสี่ยงได้เอง</p>
+<p lang="en">This is a best case for risk-aware routing. The simulated router already knows which relays are risky, and those relays are the ones static routing depends on most. The next step is a network that measures the risk itself.</p><p lang="tr">Bu, riskten kaçınan yönlendirme için en iyi durumdur. Simülasyondaki yönlendirici hangi düğümlerin riskli olduğunu önceden bilir ve bu düğümler statik yönlendirmenin en çok bağlı olduğu düğümlerdir. Sonraki adım, riski kendisi ölçebilen bir ağdır.</p><h4><span lang="th">การตรวจสอบคุณภาพข้อมูล</span><span lang="en">Data quality</span><span lang="tr">Veri kalitesi</span></h4><div lang="th"><p>ในการศึกษาชุดแรกบน IEEE 802.11b มีแพ็กเก็ตหายจำนวนมากที่เครื่องมือวัดอธิบายไม่ได้ เมื่อไล่หาสาเหตุ พบว่าเซนเซอร์ทุกตัวเริ่มส่งพร้อมกันพอดี คำขอ ARP (การถามที่อยู่ของเครื่องปลายทาง) จึงชนกัน และแพ็กเก็ตที่รออยู่ถูกทิ้งโดยไม่ถูกนับ</p><p>จึงแก้การตั้งค่า รันการทดลองหลักใหม่ และระบุในงานอย่างเปิดเผยว่าข้อสรุปเดิมข้อใดใช้ไม่ได้แล้ว</p></div>
+<div lang="en"><p>In my first study, on IEEE 802.11b, many packets vanished without explanation. I traced most of them to a simulation artifact: every sensor started sending at the same instant, their address requests (ARP) collided, and the packets waiting on them were dropped uncounted.</p><p>I fixed the setup, re-ran the core experiments, and marked openly which of my earlier conclusions no longer held.</p></div><div lang="tr"><p>IEEE 802.11b üzerindeki ilk çalışmamda birçok paket açıklanamayan biçimde kayboldu. Kaybın büyük bölümünün simülasyondan kaynaklandığını buldum: Bütün sensörler aynı anda göndermeye başlıyor, adres istekleri (ARP) çakışıyor ve bekleyen paketler sayılmadan atılıyordu.</p><p>Kurulumu düzelttim, temel deneyleri yeniden çalıştırdım ve önceki sonuçlarımdan hangilerinin artık geçerli olmadığını açıkça belirttim.</p></div><p class="links"><a href="https://salincalyna.github.io/-iot-network-performance-ns3/site/index.html"><span lang="th">แดชบอร์ดผลวิจัย</span><span lang="en">Results dashboard</span><span lang="tr">Sonuç panosu</span></a><a href="https://github.com/SalinCalyna/-iot-network-performance-ns3"><span lang="th">โค้ดและวิธีวิจัย</span><span lang="en">Code and methodology</span><span lang="tr">Kod ve yöntem</span></a></p></div></section>
+<section id="projects"><h2><span lang="th">โครงงานอื่น</span><span lang="en">Other projects</span><span lang="tr">Diğer projeler</span></h2><div><article><h3><a href="https://github.com/SalinCalyna/Com-Security">Computer Security Labs</a></h3><p class="tools">Python, PyCryptodome, pwntools</p><p lang="th">แก้โจทย์วิทยาการเข้ารหัสด้วย Python เช่น ถอดข้อความจาก one-time pad ที่ใช้กุญแจซ้ำ ตรวจหาบล็อกซ้ำใน AES-ECB โจมตี double DES แบบ meet-in-the-middle และยืนยันความถูกต้องของข้อความด้วย HMAC และ AES-GCM</p>
+<p lang="en">Cryptography challenges solved in Python: breaking a reused one-time pad, spotting repeated blocks in AES-ECB, a meet-in-the-middle attack on double DES, and message authentication with HMAC and AES-GCM.</p><p lang="tr">Python ile çözülen kriptografi problemleri: anahtarı yeniden kullanılan one-time pad’i kırma, AES-ECB’de tekrarlanan blokları bulma, double DES’e ortada buluşma saldırısı, HMAC ve AES-GCM ile mesaj doğrulama.</p></article><article><h3><a href="https://github.com/SalinCalyna/meo-tailtreats">Meo Tailtreats</a></h3><p class="tools">Next.js, TypeScript, Prisma, SQLite, Tailwind CSS</p><p lang="th">ร้านขายของสัตว์เลี้ยงออนไลน์ มีระบบค้นหาสินค้า ตะกร้าสินค้า หน้าผู้ดูแลสำหรับจัดการสินค้า และบัญชีผู้ใช้ที่เก็บรหัสผ่านแบบ hash</p>
+<p lang="en">An online pet shop with product search, a shopping cart, an admin page for managing products, and user accounts with hashed passwords.</p><p lang="tr">Ürün arama, alışveriş sepeti, ürün yönetimi için yönetici sayfası ve parolaları hash’lenerek saklanan kullanıcı hesapları olan bir çevrimiçi evcil hayvan mağazası.</p></article><article><h3><a href="https://github.com/SalinCalyna/Salina-Tarot">Salina Tarot</a></h3><p class="tools">JavaScript, HTML, CSS, SVG</p><p lang="th">เว็บแอปไพ่ทาโรต์พร้อมภาพประกอบ ใช้ได้ 3 ภาษา คือ ไทย ฝรั่งเศส และตุรกี มีไพ่ครบ 78 ใบ ไพ่ประจำวัน และบันทึกประวัติการเปิดไพ่ <a href="https://salincalyna.github.io/Salina-Tarot/">ลองเล่นในเบราว์เซอร์</a></p>
+<p lang="en">An illustrated tarot web app in Thai, French and Turkish, with a 78-card deck, a daily card and a saved reading history. <a href="https://salincalyna.github.io/Salina-Tarot/">Try it in your browser</a>.</p><p lang="tr">Tayca, Fransızca ve Türkçe kullanılabilen resimli bir tarot web uygulaması. 78 kartlık deste, günün kartı ve kayıtlı açılım geçmişi içerir. <a href="https://salincalyna.github.io/Salina-Tarot/">Tarayıcıda dene</a>.</p></article></div></section>
+<section id="skills"><h2><span lang="th">ทักษะ</span><span lang="en">Skills</span><span lang="tr">Beceriler</span></h2><div><dl class="sk">
 <div><dt><span lang="th">จำลองเครือข่าย</span><span lang="en">Network simulation</span><span lang="tr">Ağ simülasyonu</span></dt><dd>ns-3, C++, Wi-Fi 6, IEEE 802.11b, AODV, OLSR</dd><dd><span lang="th">วิทยานิพนธ์</span><span lang="en">Thesis</span><span lang="tr">Tez</span></dd></div>
 <div><dt><span lang="th">วิเคราะห์ข้อมูล</span><span lang="en">Data analysis</span><span lang="tr">Veri analizi</span></dt><dd>Python, pandas, Matplotlib, <span lang="th">การเปรียบเทียบแบบจับคู่ ช่วงความเชื่อมั่น</span><span lang="en">paired comparisons, confidence intervals</span><span lang="tr">eşleştirilmiş karşılaştırmalar, güven aralıkları</span></dd><dd><span lang="th">วิทยานิพนธ์</span><span lang="en">Thesis</span><span lang="tr">Tez</span></dd></div>
 <div><dt><span lang="th">ความปลอดภัย</span><span lang="en">Security</span><span lang="tr">Güvenlik</span></dt><dd><span lang="th">การเข้ารหัสแบบบล็อก แฮช การยืนยันข้อความ</span><span lang="en">Block ciphers, hashing, message authentication</span><span lang="tr">Blok şifreler, hash fonksiyonları, mesaj doğrulama</span></dd><dd>Computer Security Labs</dd></div>
-<div><dt><span lang="th">พัฒนาเว็บ</span><span lang="en">Web development</span><span lang="tr">Web geliştirme</span></dt><dd>TypeScript, JavaScript, Next.js, Prisma, Flask</dd><dd><span lang="th">Meo Tailtreats, Salina Tarot, แดชบอร์ดวิจัย</span><span lang="en">Meo Tailtreats, Salina Tarot, research dashboard</span><span lang="tr">Meo Tailtreats, Salina Tarot, araştırma panosu</span></dd></div>
-</dl>
-</div></section>
+<div><dt><span lang="th">พัฒนาเว็บ</span><span lang="en">Web development</span><span lang="tr">Web geliştirme</span></dt><dd>TypeScript, JavaScript, Next.js, Prisma, Flask</dd><dd><span lang="th">Meo Tailtreats, Salina Tarot, <span style="white-space:nowrap">แดชบอร์ดวิจัย</span></span><span lang="en">Meo Tailtreats, Salina Tarot, research dashboard</span><span lang="tr">Meo Tailtreats, Salina Tarot, araştırma panosu</span></dd></div>
+<div><dt><span lang="th">ระบบและเครื่องมือ</span><span lang="en">Systems and tools</span><span lang="tr">Sistemler ve araçlar</span></dt><dd>Linux, Windows, Cisco Packet Tracer, Wireshark, Git</dd></div></dl></div></section>
+<section id="activities"><h2><span lang="th">กิจกรรม</span><span lang="en">Activities</span><span lang="tr">Etkinlikler</span></h2><div><ul><li><span lang="th">ผู้เข้าร่วม Thailand Cyber Top Talent 2025</span><span lang="en">Participant, Thailand Cyber Top Talent 2025</span><span lang="tr">Katılımcı, Thailand Cyber Top Talent 2025</span></li><li><span lang="th">ประธานฝ่ายประชาสัมพันธ์ สโมสรนักศึกษาวิทยาลัยการคอมพิวเตอร์ (2567) ดูแลการประชาสัมพันธ์และประสานงานกิจกรรมนักศึกษา</span><span lang="en">Public Relations President, College of Computing Student Club (2024). Led publicity and coordinated student activities</span><span lang="tr">Halkla İlişkiler Başkanı, College of Computing Öğrenci Kulübü (2024). Tanıtımı yürüttü, öğrenci etkinliklerini koordine etti</span></li><li><span lang="th">แกนนำเยาวชน TO BE NUMBER ONE จังหวัดภูเก็ต (2567)</span><span lang="en">TO BE NUMBER ONE Youth Leader, Phuket (2024)</span><span lang="tr">TO BE NUMBER ONE Gençlik Lideri, Phuket (2024)</span></li><li><span lang="th">ตัวแทน PSU Tour แนะนำมหาวิทยาลัยแก่นักเรียนใน 5 จังหวัดภาคใต้</span><span lang="en">PSU Tour Representative. Introduced the university to prospective students in five southern provinces</span><span lang="tr">PSU Tour Temsilcisi. Üniversiteyi beş güney ilindeki aday öğrencilere tanıttı</span></li></ul></div></section>
+<section id="contact"><h2><span lang="th">ติดต่อ</span><span lang="en">Contact</span><span lang="tr">İletişim</span></h2><div><p>GitHub: <a href="https://github.com/SalinCalyna">github.com/SalinCalyna</a></p><button id="print" hidden><span lang="th">พิมพ์หรือบันทึกเป็น PDF</span><span lang="en">Print or save as PDF</span><span lang="tr">Yazdır veya PDF olarak kaydet</span></button></div></section>
 </main>
-
-<footer id="contact"><div class="in">
-<div><h2><span lang="th">ติดต่อ</span><span lang="en">Contact</span><span lang="tr">İletişim</span></h2>
-<p lang="th">ยินดีพูดคุยเรื่องงานวิจัยและโอกาสในการศึกษาต่อ</p>
-<p lang="en">I would be glad to talk about research and graduate study.</p><p lang="tr">Araştırma ve yüksek lisans olanakları hakkında konuşmaktan memnuniyet duyarım.</p>
-<p style="margin:0">GitHub: <a href="https://github.com/SalinCalyna">github.com/SalinCalyna</a></p></div>
-<svg viewBox="-40 -58 90 66" aria-hidden="true"><use href="#duck" x="-40" y="-58" width="90" height="66"/></svg>
-</div></footer>
-
 <script>
 {
-// One real run: 30 sensors, 3 risky relays, seed 27 of the Wi-Fi 6 study (the seed closest to the mean gain).
+// Figure 2: one run of the Wi-Fi 6 study with 30 sensors and 3 risky relays (seed 27, closest to the mean gain).
 // runs.*: [packets, arrived 1/0, nodes visited]. Node 30 is the gateway.
 const RUN={"pos":[[120.2,228.7],[117.0,96.1],[73.5,210.2],[219.6,152.9],[100.8,158.0],[87.1,204.5],[1.2,89.3],[0.4,16.8],[51.4,227.7],[42.5,238.8],[59.9,0.1],[141.4,155.6],[59.2,247.9],[46.6,151.5],[129.0,108.3],[50.5,145.7],[211.5,232.9],[13.7,161.5],[4.5,31.7],[184.1,51.7],[220.9,128.4],[74.5,185.7],[163.3,114.7],[22.9,65.9],[147.2,167.0],[205.7,151.6],[53.6,244.7],[64.6,19.7],[121.0,218.2],[102.5,155.5],[125.0,125.0]],"links":[[0,2],[0,4],[0,5],[0,8],[0,9],[0,11],[0,12],[0,21],[0,24],[0,26],[0,28],[0,29],[1,4],[1,11],[1,13],[1,14],[1,15],[1,19],[1,22],[1,24],[1,29],[1,30],[2,4],[2,5],[2,8],[2,9],[2,11],[2,12],[2,13],[2,15],[2,17],[2,21],[2,24],[2,26],[2,28],[2,29],[3,11],[3,16],[3,20],[3,22],[3,24],[3,25],[4,5],[4,8],[4,11],[4,13],[4,14],[4,15],[4,17],[4,21],[4,22],[4,24],[4,28],[4,29],[4,30],[5,8],[5,9],[5,11],[5,12],[5,13],[5,15],[5,17],[5,21],[5,24],[5,26],[5,28],[5,29],[5,30],[6,7],[6,13],[6,15],[6,17],[6,18],[6,23],[7,10],[7,18],[7,23],[7,27],[8,9],[8,12],[8,13],[8,15],[8,17],[8,21],[8,26],[8,28],[8,29],[9,12],[9,13],[9,17],[9,21],[9,26],[9,28],[10,18],[10,23],[10,27],[11,14],[11,20],[11,21],[11,22],[11,24],[11,25],[11,28],[11,29],[11,30],[12,21],[12,26],[12,28],[13,15],[13,17],[13,21],[13,23],[13,29],[13,30],[14,15],[14,19],[14,22],[14,24],[14,25],[14,29],[14,30],[15,17],[15,21],[15,23],[15,29],[15,30],[16,25],[17,21],[17,29],[18,23],[18,27],[19,20],[19,22],[20,22],[20,24],[20,25],[21,24],[21,26],[21,28],[21,29],[21,30],[22,24],[22,25],[22,29],[22,30],[23,27],[24,25],[24,28],[24,29],[24,30],[25,30],[26,28],[28,29],[29,30]],"runs":{"riskaware":[[527,1,[0,11,30]],[527,1,[1,30]],[527,1,[2,11,30]],[527,1,[3,11,30]],[527,1,[4,30]],[527,1,[5,30]],[527,1,[6,15,30]],[527,1,[7,6,15,30]],[527,1,[8,15,30]],[527,1,[9,21,30]],[527,1,[10,23,15,30]],[527,1,[11,30]],[527,1,[12,21,30]],[527,1,[13,30]],[527,1,[14,30]],[527,1,[15,30]],[527,1,[16,25,30]],[527,1,[17,15,30]],[527,1,[18,6,15,30]],[527,1,[19,1,30]],[527,1,[20,11,30]],[527,1,[21,30]],[527,1,[22,30]],[527,1,[23,15,30]],[527,1,[24,30]],[527,1,[25,30]],[527,1,[26,21,30]],[527,1,[27,23,15,30]],[527,1,[28,11,30]],[527,1,[29,30]]],"static":[[266,0,[0,4]],[261,1,[0,4,30]],[527,1,[1,30]],[272,1,[2,4,30]],[255,0,[2,4]],[527,1,[3,11,30]],[527,1,[4,30]],[527,1,[5,30]],[269,0,[6,13]],[258,1,[6,13,30]],[277,1,[7,6,13,30]],[250,0,[7,6,13]],[266,1,[8,4,30]],[261,0,[8,4]],[275,1,[9,5,30]],[252,0,[9,5]],[275,1,[10,23,13,30]],[252,0,[10,23,13]],[527,1,[11,30]],[274,0,[12,5]],[253,1,[12,5,30]],[527,1,[13,30]],[527,1,[14,30]],[527,1,[15,30]],[527,1,[16,25,30]],[265,0,[17,4]],[262,1,[17,4,30]],[265,0,[18,6,13]],[262,1,[18,6,13,30]],[527,1,[19,1,30]],[527,1,[20,11,30]],[527,1,[21,30]],[527,1,[22,30]],[269,0,[23,13]],[258,1,[23,13,30]],[527,1,[24,30]],[527,1,[25,30]],[278,0,[26,5]],[249,1,[26,5,30]],[266,0,[27,23,13]],[261,1,[27,23,13,30]],[278,1,[28,4,30]],[249,0,[28,4]],[527,1,[29,30]]]},"high":[13,4,5]};
-const PCT={static:'76.8',riskaware:'100'};
+const PCT={static:'76.8',riskaware:'100'},LANGS=['th','en','tr'];
 const $=i=>document.getElementById(i),root=document.documentElement,NS='http://www.w3.org/2000/svg';
 const el=(n,a,p,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p&&p.append(e);return e};
 const T=(th,en,tr)=>({th,en,tr})[root.dataset.l];
 const pc=v=>root.dataset.l==='tr'?'%'+v.replace('.',','):v+'%';
-
-// pond map
-const map=$('map'),P=RUN.pos,bad=new Set(RUN.high);
-let mode='static',ducks=[],last=0,paused=false,seen=true;
-const still=matchMedia('(prefers-reduced-motion: reduce)');
-const gLinks=el('g',{stroke:'#ffffff','stroke-opacity':.13,'stroke-width':.7},map);
-for(const[a,b]of RUN.links)el('line',{x1:P[a][0],y1:P[a][1],x2:P[b][0],y2:P[b][1]},gLinks);
-const gUse=el('g',{stroke:'#bfe6e0','stroke-width':1.5,'stroke-linecap':'round'},map),gNode=el('g',{},map),gDuck=el('g',{},map),gText=el('g',{'font-size':9.5,'font-weight':600,fill:'#fff',stroke:'#17635f','stroke-width':3,'paint-order':'stroke','stroke-linejoin':'round'},map);
-P.forEach(([x,y],i)=>{
-  if(i===30){for(const r of[22,15])el('circle',{cx:x,cy:y,r,fill:'none',stroke:'#fff','stroke-opacity':.35,'stroke-width':.8},gNode);el('circle',{cx:x,cy:y,r:8,fill:'#fff',stroke:'#0b2a4a','stroke-width':1.6},gNode)}
-  else if(bad.has(i)){el('circle',{cx:x,cy:y,r:9.5,fill:'#ff8a3d','fill-opacity':.28},gNode);el('circle',{cx:x,cy:y,r:5.2,fill:'#ff8a3d',stroke:'#0b2a4a','stroke-width':1.4},gNode)}
-  else el('circle',{cx:x,cy:y,r:3,fill:'#d9efec'},gNode)});
-function labels(){gText.replaceChildren();
-  const g=P[30];el('text',{x:g[0]+15,y:g[1]+17},gText,T('เกตเวย์','Gateway','Ağ geçidi'));
-  const h=P[RUN.high[0]];el('line',{x1:28,y1:186,x2:h[0]-6,y2:h[1]+10,stroke:'#ffc79f','stroke-width':1},gText);
-  T(['จุดเสี่ยง','ทำข้อมูลหายครึ่งหนึ่ง'],['Risky relay,','loses half'],['Riskli düğüm,','yarısını kaybeder']).forEach((t,i)=>el('text',{x:-5,y:197+i*13,fill:'#ffc79f'},gText,t))}
-function routes(){gUse.replaceChildren();const s=new Set();
-  for(const[,ok,p]of RUN.runs[mode])if(ok)for(let i=1;i<p.length;i++)s.add(p[i-1]+','+p[i]);
-  for(const k of s){const[a,b]=k.split(',').map(Number);el('line',{x1:P[a][0],y1:P[a][1],x2:P[b][0],y2:P[b][1]},gUse)}}
-function pick(){const R=RUN.runs[mode];let r=Math.random()*R.reduce((s,x)=>s+x[0],0);for(const x of R)if((r-=x[0])<0)return x;return R[0]}
-function spawn(at=0){const[,ok,path]=pick();const u=el('use',{href:'#duck',width:22,height:16},gDuck);ducks.push({u,ok,path,t:at,end:0})}
-function place(d){const n=d.path.length-1,i=Math.min(Math.floor(d.t),n-1),f=Math.min(d.t-i,1),a=P[d.path[i]],b=P[d.path[i+1]];
-  const x=a[0]+(b[0]-a[0])*f,y=a[1]+(b[1]-a[1])*f,flip=b[0]<a[0]?-1:1,k=d.end,s=d.ok?1-k*.6:1-k*.7,rot=d.ok?Math.sin(d.t*14)*4:k*80;
-  d.u.setAttribute('transform',`translate(${x} ${y+(d.ok?0:k*5)}) scale(${flip*s} ${s}) rotate(${rot}) translate(-11 -13)`);d.u.setAttribute('opacity',1-k)}
-function step(dt){for(const d of ducks){const n=d.path.length-1;
-    if(d.t<n){const a=P[d.path[Math.floor(d.t)]],b=P[d.path[Math.floor(d.t)+1]];d.t=Math.min(n,d.t+dt*30/Math.max(12,Math.hypot(a[0]-b[0],a[1]-b[1])))}else d.end+=dt/.7;
-    if(d.end>=1)d.u.remove();else place(d)}
-  ducks=ducks.filter(d=>d.end<1);while(ducks.length<13)spawn()}
-function reset(){gDuck.replaceChildren();ducks=[];for(let i=0;i<13;i++){spawn(Math.random()*.9);place(ducks[i])}}
-function frame(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(!paused&&seen&&!still.matches)step(dt);requestAnimationFrame(frame)}
-const io=new IntersectionObserver(e=>{seen=e[0].isIntersecting});io.observe(map);
-function setMode(m){mode=m;for(const k of['static','riskaware'])$('r-'+k).setAttribute('aria-pressed',k===m);$('pct').textContent=pc(PCT[m]);routes();reset()}
-$('r-static').onclick=()=>setMode('static');$('r-riskaware').onclick=()=>setMode('riskaware');
-$('pause').onclick=()=>{paused=!paused;$('pause').setAttribute('aria-pressed',paused)};
-
+for(const m in PCT){const s=$('m-'+m),P=RUN.pos,used=new Set(),line=(a,b,c,w)=>el('line',{x1:P[a][0],y1:P[a][1],x2:P[b][0],y2:P[b][1],stroke:c,'stroke-width':w},s);
+  for(const[a,b]of RUN.links)line(a,b,'var(--faint)',.7);
+  for(const[,ok,p]of RUN.runs[m])if(ok)for(let i=1;i<p.length;i++)used.add(p[i-1]+','+p[i]);
+  for(const k of used)line(...k.split(',').map(Number),'var(--link)',1.5);
+  P.forEach(([cx,cy],i)=>el('circle',{cx,cy,r:i===30?7:RUN.high.includes(i)?5:2.8,fill:RUN.high.includes(i)?'var(--risk)':'var(--navy)',stroke:'var(--bg)','stroke-width':1},s))}
 // results chart (Wi-Fi 6 study, table T-W4a, mean of 10 seeds)
-const S=[{v:[99.99,98.03,96.92,94.50],c:'var(--soft)',w:2},{v:[99.99,97.85,96.02,93.85],c:'var(--soft)',w:2},{v:[99.66,89.21,81.50,76.32],c:'var(--risk)',w:3.5},{v:[99.66,99.67,99.50,99.50],c:'var(--link)',w:3.5}];
-function plot(){const s=$('plot'),W=s.clientWidth,H=340,small=W<560,L=46,R=small?104:200,B=48,Y=v=>16+(100-v)/30*(H-B-16),X=k=>L+18+k*(W-L-R-30)/3;
+const S=[{v:[99.99,98.03,96.92,94.50],c:'var(--soft)',w:1.6},{v:[99.99,97.85,96.02,93.85],c:'var(--soft)',w:1.6},{v:[99.66,89.21,81.50,76.32],c:'var(--risk)',w:2.6},{v:[99.66,99.67,99.50,99.50],c:'var(--link)',w:2.6}];
+function plot(){const s=$('plot'),W=s.clientWidth,H=330,small=W<560,L=46,R=small?104:200,B=48,Y=v=>16+(100-v)/30*(H-B-16),X=k=>L+18+k*(W-L-R-30)/3;
   s.replaceChildren();s.setAttribute('viewBox',`0 0 ${W} ${H}`);
   for(const v of[70,80,90,100]){el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'var(--line)'},s);el('text',{x:L-8,y:Y(v)+5,'text-anchor':'end','font-size':14,fill:'var(--soft)'},s,pc(''+v))}
   for(let k=0;k<4;k++)el('text',{x:X(k),y:H-B+24,'text-anchor':'middle','font-size':14,fill:'var(--soft)'},s,k);
@@ -271,16 +121,13 @@ function plot(){const s=$('plot'),W=s.clientWidth,H=340,small=W<560,L=46,R=small
   lab(pc('76.3'),1,T('แบบคงที่','Static','Statik'),'var(--risk)',Y(76.32)+4)}
 const ro=new ResizeObserver(plot);ro.observe($('plot'));
 
-// AES-ECB: equal plaintext blocks give equal ciphertext blocks
-{const s=$('ecb');el('rect',{width:360,height:180,rx:6,fill:'#0b2a4a'},s);
- const hit=new Set([9,13,25,29]);for(let i=0;i<40;i++){const x=34+(i%8)*37,y=20+Math.floor(i/8)*29.5;el('rect',{x,y,width:32,height:24,rx:3,fill:hit.has(i)?'#ff8a3d':['#2d5478','#23466a','#3a648a'][i*7%3]},s)}}
 
-const LANGS=['th','en','tr'];
-function setLang(l,save){root.dataset.l=l;root.lang=l;for(const k of LANGS)$('l-'+k).setAttribute('aria-pressed',k===l);$('pct').textContent=pc(PCT[mode]);labels();plot();if(save)try{localStorage.setItem('lang',l)}catch{}}
+function setLang(l,save){root.dataset.l=l;root.lang=l;for(const k of LANGS)$('l-'+k).setAttribute('aria-pressed',k===l);for(const m in PCT)$('p-'+m).textContent=pc(PCT[m]);plot();if(save)try{localStorage.setItem('lang',l)}catch{}}
 for(const k of LANGS)$('l-'+k).onclick=()=>setLang(k,1);
+if(self===top){$('print').hidden=false;$('print').onclick=()=>print()}
 let l0='th';try{l0=localStorage.getItem('lang')||'th'}catch{}
 if(LANGS.includes(location.hash.slice(1)))l0=location.hash.slice(1);
-setMode('static');setLang(LANGS.includes(l0)?l0:'th');requestAnimationFrame(frame);
+setLang(LANGS.includes(l0)?l0:'th');
 }
 </script>
 </body>
