@@ -277,7 +277,7 @@ const flwURL=k=>IMG(`f-${k}.webp`);
 const NAMES={wreath:'พวงหรีดคริสต์มาส',bauble:'ลูกบอลประดับ',candle:'เทียน',spark:'ประกาย',star:'ดาว',heart:'หัวใจ',cake:'เค้ก',gift:'ของขวัญ',orange:'ส้ม',cat:'แมว',pop:'พลุกระดาษ',garland:'พวงมาลัย',bow:'โบว์',moon:'พระจันทร์'};
 for(const k in ART.S){NAMES[k]=ART.S[k][0];STK[k]=ART.S[k][1]}
 for(const k in ART.FL){FLW[k]=1;FNAMES[k]=ART.FL[k]}
-const TXT={y70:'2570',y27:'2027',hny:'สวัสดีปีใหม่',rich:'เฮงๆ รวยๆ'};
+const TXT={y70:'2570',y27:'2027',hny:'สวัสดีปีใหม่',rich:'เฮงๆ รวยๆ',hpy:'Happy New Year'};
 const stkSVG=k=>svgURL(`<defs><filter id="h" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g stroke="#f7ecd0" stroke-width="${ART.VKEYS.has(k)?11:22}" stroke-linejoin="round" stroke-linecap="round">${STK[k].replace(/ stroke(-width)?="[^"]*"/g,'')}</g><g filter="url(#h)" stroke="#5b4030" stroke-width="3" stroke-linejoin="round">${STK[k]}</g>`);
 const WAX=['#9d1a26','#d0707f','#c79a45','#33446f'],MOTIF=['ดาว','หัวใจ','กุหลาบ','ดอกลิลลี่'];
 const sealURL=(m=0,w=0)=>IMG(`seal-${m}-${w}.webp`);
@@ -353,7 +353,7 @@ function tape(x,k){const[a,b,p]=TAPES[k]||TAPES[0];x.beginPath();x.moveTo(-130,-
   if(p==='c')for(let r=0;r<4;r++)for(let i=-140+(r%2)*15;i<140;i+=30)x.fillRect(i,-30+r*15,15,15);
   x.globalAlpha=1;for(let i=-126;i<126;i+=9+(i*i)%7){x.fillStyle=i%2?'#ffffff2e':'#00000012';x.fillRect(i,-30,3,60)}x.fillStyle='#ffffff40';x.fillRect(-140,-27,280,5);
   x.restore()}
-const boxOf=o=>o.t==='f'?[52,112]:o.t==='p'?[118,136]:o.t==='s'?[100,100]:o.t==='t'?[132,30]:[TXT[o.k].length>4?165:92,46];
+const boxOf=o=>o.t==='f'?[52,112]:o.t==='p'?[118,136]:o.t==='s'?[100,100]:o.t==='t'?[132,30]:[o.k==='hpy'?232:TXT[o.k].length>4?165:92,46];
 function item(x,o,s){x.save();const k=x.getTransform().a;x.shadowColor='#2a160673';x.shadowBlur=9*k;x.shadowOffsetY=5*k;x.shadowOffsetX=2*k;x.translate(o.x,o.y);x.rotate(o.r*Math.PI/180);x.scale(o.s,o.s);
   if(o.t==='s'){if(imgs['s_'+o.k])x.drawImage(imgs['s_'+o.k],-95,-95,190,190)}
   else if(o.t==='f'){if(imgs['f_'+o.k])x.drawImage(imgs['f_'+o.k],-55,-115.5,110,231)}
@@ -361,7 +361,7 @@ function item(x,o,s){x.save();const k=x.getTransform().a;x.shadowColor='#2a16067
     if(at&&typeof o.k==='number'){const h=at.img.height/at.n;x.drawImage(at.img,0,h*(o.k%at.n)+.5,at.img.width,h-1,-102,-120,204,204)}else{const c=photoCell({id:o.k,x:0,y:0,z:1},'p',s.filt);if(c)x.drawImage(c,-102,-120,204,204)}
     const g=x.createLinearGradient(-102,-120,102,84);g.addColorStop(0,'#fff4');g.addColorStop(.4,'#fff0');g.addColorStop(1,'#0002');x.fillStyle=g;x.fillRect(-102,-120,204,204)}
   else if(o.t==='t')tape(x,o.k);
-  else{x.font=(TXT[o.k].length>4?50:70)+'px Chonburi,serif';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=18;x.strokeStyle='#f3e6c6';x.strokeText(TXT[o.k],0,0);x.shadowColor='#0000';x.fillStyle=o.k==='y27'||o.k==='rich'?'#8a2b28':'#24584a';x.fillText(TXT[o.k],0,0)}
+  else{x.font=(TXT[o.k].length>4?50:70)+'px Chonburi,serif';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=18;x.strokeStyle='#f3e6c6';x.strokeText(TXT[o.k],0,0);x.shadowColor='#0000';x.fillStyle=o.k==='y27'||o.k==='rich'||o.k==='hpy'?'#8a2b28':'#24584a';x.fillText(TXT[o.k],0,0)}
   x.restore()}
 const seg=self.Intl&&Intl.Segmenter?new Intl.Segmenter('th',{granularity:'word'}):null;
 const split=s=>seg?[...seg.segment(s)].map(v=>v.segment):s.split(/(\s+)/);
