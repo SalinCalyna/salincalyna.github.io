@@ -122,6 +122,7 @@ canvas{display:block}
 .papers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.papers button{padding:5px 5px 7px;border-radius:12px;border-color:var(--line);font-size:14px;line-height:1.25;display:flex;flex-direction:column;gap:5px;align-items:center}.papers canvas{width:100%;border-radius:7px;display:block}
 .sw{width:44px;height:44px;border-radius:50%;padding:0;border:2px solid var(--line)}
 .sw[aria-pressed=true]{outline:3px solid var(--navy);outline-offset:2px}
+.song{width:min(100%,460px);margin:14px auto}.song iframe{display:block;width:100%;border:0;border-radius:12px;background:#1b1512}.song .yt{aspect-ratio:16/9;min-height:200px}.song .sp{height:152px}.song a{display:inline-block;padding:12px 0;color:inherit}
 .note{font-size:14px;color:#5a5f7d}
 fieldset{border:0;margin:0;padding:0}legend{font-weight:600;padding:0;margin-bottom:6px}
 .check{display:flex;gap:10px;align-items:center;min-height:44px}
@@ -220,6 +221,7 @@ dialog .stack{display:grid;gap:14px}
   <div class="done" id="done" hidden>
     <h1 id="dTitle"></h1>
     <div class="big" id="big"></div><p>แตะการ์ดเพื่อพลิก</p><p class="sr" id="plain"></p>
+    <div class="song" id="songBox" hidden></div>
     <div id="flowers"></div>
     <div class="ticket" id="ticket" hidden><strong>ขูดดูของขวัญในซอง</strong><div class="scratch"><span id="gift"></span><canvas id="scr"></canvas></div><button id="reveal" style="margin-top:10px">เปิดดูเลย</button></div>
     <div class="row"><button class="main" id="reply">ทำการ์ดตอบกลับ</button><button id="play">หยุดเพลง</button><button id="saveR">บันทึกเป็นรูป</button><button id="again">เก็บใส่ซอง</button></div>
@@ -242,6 +244,7 @@ dialog .stack{display:grid;gap:14px}
 <input type="file" id="file" accept="image/*" multiple hidden>
 
 <script src="art.js?v=1"></script>
+<script src="music.js?v=1"></script>
 <script>
 {
 const $=i=>document.getElementById(i), W=1000, H=720, PX=50, PY=48, PW=900, PH=624, GAP=8;
@@ -291,14 +294,23 @@ const FONTS=[['ลายมือ','Mali',500],['หวัด','Sriracha',400],[
 const INKS=['#3a2c25','#b3262f','#1f6f4a','#7a3f97','#111111','#ffffff','#ffc93c'];
 const LAYS={1:[1,1],2:[2,1],4:[2,2],8:[4,2]};
 const FILT=[['bw','ขาวดำ'],['sep','ซีเปีย'],['pink','ฟิล์มชมพู'],['none','สีเดิม']];
-const TUNES=['ไม่มีเพลง','Auld Lang Syne','Ode to Joy','วอลทซ์ปารีส','Au clair de la lune'],TORDER=[3,4,1,2,0];
+const TUNES=['ไม่มีเพลง','Auld Lang Syne','Ode to Joy','วอลทซ์ปารีส','Au clair de la lune'],TGROUP=[['ป๊อปน่ารัก แต่งใหม่สำหรับเว็บนี้',[5,6,7,8]],['เพลงดังที่หมดลิขสิทธิ์แล้ว',[9,10,1,2,4]],['โรแมนติกแบบฝรั่งเศส',[3]]];
+for(const n in POP.SONGS)TUNES[n]=POP.SONGS[n].name;
+/* เพลงจาก YouTube หรือ Spotify เก็บแค่รหัสเพลง แล้วเล่นผ่านเครื่องเล่นทางการของเขา */
+const SONG=/^(?:y:[\w-]{11}(?::\d{1,5})?|s:[A-Za-z0-9]{22})$/;
+function songOf(t){let u;try{u=new URL(/^https?:/i.test(t=t.trim())?t:'https://'+t)}catch{return''}const h=u.hostname.replace(/^(www|m|music)\./,''),p=u.pathname.split('/').filter(Boolean);let v='';
+  if(h==='youtu.be')v=p[0];else if(h==='youtube.com'||h==='youtube-nocookie.com')v=u.searchParams.get('v')||(/^(shorts|live|embed)$/.test(p[0])?p[1]:'');
+  else if(h==='open.spotify.com'){const i=p.indexOf('track');v=i<0?'':'s:'+p[i+1];return SONG.test(v)?v:''}
+  const q=/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/.exec(u.searchParams.get('t')||u.searchParams.get('start')||'')||[],s=(+q[1]||0)*3600+(+q[2]||0)*60+(+q[3]||0);v='y:'+v+(s?':'+s:'');return SONG.test(v)?v:''}
+const songURL=s=>{const[k,id,t]=s.split(':');return k==='y'?`https://www.youtube.com/watch?v=${id}${t?'&t='+t+'s':''}`:'https://open.spotify.com/track/'+id};
+function player(s,auto){const[k,id,t]=s.split(':'),yt=k==='y';return`<iframe class="${yt?'yt':'sp'}" title="${yt?'เพลงจาก YouTube':'เพลงจาก Spotify'}" src="${yt?`https://www.youtube-nocookie.com/embed/${id}?playsinline=1&rel=0${t?'&start='+t:''}${auto?'&autoplay=1':''}`:'https://open.spotify.com/embed/track/'+id}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>`}
 
 /* ---------- ข้อมูลการ์ด ---------- */
 const catPhotos=()=>[0,1,2,3].map(i=>({id:'cat'+i,x:0,y:0,z:1}));
 const today=()=>new Date().toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'});
 const blank=()=>({date:today(),to:'คุณ',from:'เรา',msg:'สวัสดีปีใหม่นะ\nขอให้ปีนี้ได้หัวเราะบ่อยๆ กินของอร่อย และมีวันหยุดเยอะกว่าเดิม',font:0,ink:0,paper:0,back:GRAPH,env:0,lay:8,filt:'bw',photos:catPhotos(),
  items:[{f:0,t:'s',k:'spark',x:262,y:78,s:.7,r:-6},{f:0,t:'s',k:'wreath',x:890,y:300,s:1.2,r:8},{f:0,t:'s',k:'bauble',x:112,y:330,s:1.1,r:-10},{f:0,t:'s',k:'candle',x:470,y:640,s:.8,r:2},{f:1,t:'s',k:'bauble',x:880,y:600,s:.9,r:8}],
- ink2:[],lock:0,gift:'คูปองเลี้ยงชาบู 1 มื้อ',tune:3,flw:['rose','blush','peony','lavender','daisy'],seal:1,wax:0});
+ ink2:[],lock:0,gift:'คูปองเลี้ยงชาบู 1 มื้อ',tune:3,song:'',flw:['rose','blush','peony','lavender','daisy'],seal:1,wax:0});
 const SAMPLES=[
  {...blank(),to:'แม่',from:'ลูก',msg:'สวัสดีปีใหม่ครับแม่\nขอบคุณที่รอกินข้าวด้วยกันเสมอ ปีนี้จะกลับบ้านให้บ่อยขึ้น ขอให้แม่แข็งแรงนะ',paper:3,lay:2,filt:'sep',env:2,font:1,gift:'พาแม่ไปเที่ยว 1 ทริป',
   items:[{f:0,t:'t',k:0,x:500,y:52,s:1.1,r:-2},{f:0,t:'s',k:'garland',x:130,y:590,s:1.3,r:-8},{f:0,t:'x',k:'hny',x:700,y:640,s:1,r:-3},{f:1,t:'s',k:'heart',x:880,y:610,s:.9,r:10}]},
@@ -442,7 +454,7 @@ const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 const idx=(v,a)=>Math.floor(clamp(v,0,a.length-1));
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 function clean(o){ /* ลิงก์มาจากคนอื่น จึงรับเฉพาะค่าที่รู้จัก */
-  return{date:str(o.date,30),to:str(o.to,30),from:str(o.from,30),msg:str(o.msg,280),gift:str(o.gift,60),font:idx(o.font,FONTS),ink:idx(o.ink,INKS),paper:idx(o.paper,PAPERS),back:Number.isInteger(o.back)&&has(PAPERS,o.back)?o.back:-1,env:idx(o.env,ENVS),tune:idx(o.tune,TUNES),
+  return{date:str(o.date,30),to:str(o.to,30),from:str(o.from,30),msg:str(o.msg,280),gift:str(o.gift,60),font:idx(o.font,FONTS),ink:idx(o.ink,INKS),paper:idx(o.paper,PAPERS),back:Number.isInteger(o.back)&&has(PAPERS,o.back)?o.back:-1,env:idx(o.env,ENVS),tune:idx(o.tune,TUNES),song:typeof o.song==='string'&&SONG.test(o.song)?o.song:'',
   seal:idx(o.seal,MOTIF),wax:idx(o.wax,WAX),flw:(Array.isArray(o.flw)?o.flw:[]).filter(k=>typeof k==='string'&&has(FLW,k)).slice(0,9),
   lay:has(LAYS,o.lay)?+o.lay:8,filt:FILT.some(f=>f[0]===o.filt)?o.filt:'bw',lock:clamp(o.lock,0,8e15),
   photos:(Array.isArray(o.photos)?o.photos:[]).slice(0,8).filter(p=>p&&typeof p.id==='string').map(p=>({id:p.id.slice(0,40),x:clamp(p.x,-1,1),y:clamp(p.y,-1,1),z:clamp(p.z,1,4)})),
@@ -473,7 +485,7 @@ let ac,out;
 function stopTune(){if(out){out.gain.setTargetAtTime(0,ac.currentTime,.05);out=null}$('play').textContent='เล่นเพลง'}
 function playTune(n){stopTune();if(!n)return;try{ac??=new(self.AudioContext||self.webkitAudioContext);ac.resume();
   const g=out=ac.createGain();g.gain.value=.22;g.connect(ac.destination);let t=ac.currentTime+.15;
-  if(n===3)t=waltz(g,t);else for(const v of NOTE[n]){const[m,b]=v.split(' ').map(Number),f=440*2**((m+12-69)/12);for(const[mul,vol]of[[1,1],[3.98,.16]]){const o=ac.createOscillator(),e=ac.createGain();o.frequency.value=f*mul;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(vol,t+.008);e.gain.exponentialRampToValueAtTime(.001,t+1.5/Math.sqrt(mul));o.connect(e).connect(g);o.start(t);o.stop(t+1.6)}t+=b*.5}
+  if(n===3)t=waltz(g,t);else if(POP.SONGS[n])t=POP.play(ac,g,t,n);else for(const v of NOTE[n]){const[m,b]=v.split(' ').map(Number),f=440*2**((m+12-69)/12);for(const[mul,vol]of[[1,1],[3.98,.16]]){const o=ac.createOscillator(),e=ac.createGain();o.frequency.value=f*mul;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(vol,t+.008);e.gain.exponentialRampToValueAtTime(.001,t+1.5/Math.sqrt(mul));o.connect(e).connect(g);o.start(t);o.stop(t+1.6)}t+=b*.5}
   $('play').textContent='หยุดเพลง';setTimeout(()=>{if(out===g){out=null;$('play').textContent='เล่นเพลง'}},(t-ac.currentTime+1)*1000)}catch{stopTune()}}
 function confetti(){if(calm)return;const c=$('fx'),x=c.getContext('2d');c.hidden=false;c.width=innerWidth;c.height=innerHeight;
   const col=['#b3262f','#fffaf0','#5f7f4f','#c9a13f','#e7b7b9'],P=Array.from({length:160},()=>({x:c.width/2,y:c.height*.45,a:(Math.random()-.5)*Math.min(20,c.width/40),b:-Math.random()*15-4,r:Math.random()*6,w:5+Math.random()*8,c:col[Math.random()*5|0]}));for(let i=0;i<60;i++)P.push({x:Math.random()*c.width,y:-Math.random()*c.height*1.3,a:(Math.random()-.5)*2,b:1,r:Math.random()*6,w:5+Math.random()*5,c:['#c3253a','#e98a9a','#f6c3cb'][i%3],p:i%3+3});let n=0;
@@ -495,7 +507,7 @@ const step=(a,b)=>{if(!a.length)return;b.push(JSON.stringify(S));S=JSON.parse(a.
 const btn=(on,attr,txt,cls='')=>`<button ${attr} class="${cls}" aria-pressed="${!!on}">${txt}</button>`;
 const swatches=(on,name,list)=>list.map((c,i)=>`<button class="sw" data-${name}="${i}" style="background:${c}" aria-pressed="${on===i}" aria-label="สี ${i+1}"></button>`).join('');
 
-const STEP=[['photo','stick','flower','tape','pen','paper'],['text','paper','flower','stick','tape','pen','env']],TABS={photo:'รูป',stick:'สติกเกอร์',flower:'ดอกไม้',tape:'เทป',pen:'ปากกา',text:'ข้อความ',paper:'กระดาษ',env:'ซองและของแถม'};
+const STEP=[['photo','stick','flower','tape','pen','paper'],['text','paper','flower','stick','tape','pen','song','env']],TABS={photo:'รูป',stick:'สติกเกอร์',flower:'ดอกไม้',tape:'เทป',pen:'ปากกา',text:'ข้อความ',paper:'กระดาษ',song:'เพลง',env:'ซองและของแถม'};
 const START=['ถึงพ่อแม่|สวัสดีปีใหม่นะ ขอบคุณที่ดูแลกันมาตลอด ปีนี้ขอให้สุขภาพแข็งแรง และได้กินข้าวพร้อมหน้ากันบ่อยๆ','ถึงเพื่อน|ขอบคุณที่ฟังเราบ่นมาทั้งปี ปีนี้ขอให้งานเบา เงินหนัก นัดแล้วไม่มีใครเทนะ','ถึงแฟน|ปีใหม่แล้ว แต่ยังชอบคนเดิมอยู่ ขอบคุณที่อยู่ข้างกันนะ','ถึงผู้ใหญ่|สวัสดีปีใหม่ครับ/ค่ะ ขอให้ท่านและครอบครัวมีความสุข สุขภาพแข็งแรง และประสบความสำเร็จตลอดปี'];
 const midnight=()=>new Date(new Date().getFullYear()+1,0,1).getTime();
 const local=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
@@ -521,8 +533,10 @@ function panel(){
   paper:()=>`<fieldset><legend>${side?'กระดาษด้านเขียน':'กระดาษด้านรูป'}</legend>${side?`<div class="row" style="margin-bottom:10px">${btn(S.back<0,'data-paper="-1"','เหมือนด้านรูป')}</div>`:''}<div class="papers">${PORDER.map(i=>`<button data-paper="${i}" aria-pressed="${(side?S.back:S.paper)===i}"><canvas width="200" height="144"></canvas>${PAPERS[i][0]}</button>`).join('')}</div></fieldset>`,
   env:()=>`<fieldset><legend>สีซอง</legend><div class="row">${swatches(S.env,'env',ENVS.map(e=>e[1]))}</div></fieldset>
    <fieldset><legend>เปิดซองได้เมื่อไร</legend><label class="check"><input type="checkbox" id="lock" ${S.lock?'checked':''}><span>ล็อกไว้จนถึงเวลาที่ตั้ง</span></label>${S.lock?`<input type="datetime-local" id="lockAt" aria-label="เวลาเปิดซอง" value="${local(S.lock)}"><button data-mid style="margin-top:8px">เที่ยงคืนปีใหม่</button>`:''}</fieldset>
-   <label>คูปองขูดในซอง<input type="text" id="giftIn" maxlength="60" value="${esc(S.gift)}" placeholder="เว้นว่างถ้าไม่ใส่"></label>
-   <fieldset><legend>เพลงตอนเปิดซอง</legend><div class="row">${TORDER.map(i=>btn(S.tune===i,`data-tune="${i}"`,TUNES[i])).join('')}</div></fieldset>`}[tab]();
+   <label>คูปองขูดในซอง<input type="text" id="giftIn" maxlength="60" value="${esc(S.gift)}" placeholder="เว้นว่างถ้าไม่ใส่"></label>`,
+  song:()=>`<fieldset><legend>เพลงติดชาร์ต</legend><p class="note">วางลิงก์เพลงจาก YouTube หรือ Spotify ผู้รับจะเห็นเครื่องเล่นใต้การ์ด</p>${S.song?`<div class="song">${player(S.song)}</div><p class="note">ถ้ากดเล่นตรงนี้ไม่ได้ แปลว่าเจ้าของเพลงไม่ให้เล่นนอก YouTube ลองลิงก์อื่น</p><button data-nosong>เอาเพลงนี้ออก</button>`:`<label>ลิงก์เพลง<input type="url" id="songIn" placeholder="https://youtu.be/..." autocomplete="off"></label><button class="main" data-song>ใส่เพลงนี้</button>`}</fieldset>
+   ${S.song?'<p class="note">เพลงด้านล่างจะเป็นเพลงสำรอง เผื่อผู้รับเปิดเพลงข้างบนไม่ได้</p>':''}
+   ${TGROUP.map(([n,l])=>`<fieldset><legend>${n}</legend><div class="row">${l.map(i=>btn(S.tune===i,`data-tune="${i}"`,TUNES[i])).join('')}</div></fieldset>`).join('')}<div class="row">${btn(!S.tune,'data-tune="0"','ไม่มีเพลง')}<button data-hush>หยุดฟัง</button></div>`}[tab]();
   if(tab==='paper')P.querySelectorAll('canvas').forEach((c,n)=>{const i=PORDER[n],x=c.getContext('2d');x.scale(.2,.2);x.fillStyle=PAPERS[i][1];x.fillRect(0,0,W,H);if(PAPERS[i][2])x.drawImage(thumb(i),0,0,W,H)});
   if(tab==='tape')P.querySelectorAll('canvas').forEach((c,i)=>{const x=c.getContext('2d');x.translate(140,35);tape(x,i)})}
 $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;sel=-1;stopTune();panel();paint();$('tabs').querySelector('[aria-selected=true]').scrollIntoView({block:'nearest',inline:'center'})};
@@ -533,7 +547,8 @@ $('panel').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b
   cat:v=>{stkCat=+v;panel()},lay:v=>change(()=>S.lay=+v),filt:v=>change(()=>S.filt=v),s:v=>add({t:'s',k:v}),x:v=>add({t:'x',k:v}),t:v=>add({t:'t',k:+v}),
   pc:v=>{pen.c=+v;panel()},pw:v=>{pen.w=+v;panel()},wipe:()=>change(()=>S.ink2=S.ink2.filter(l=>l.f!==side)),
   st:v=>change(()=>S.msg=START[v].split('|')[1]),font:v=>change(()=>S.font=+v),ink:v=>change(()=>S.ink=+v),paper:v=>change(()=>S[side?'back':'paper']=+v),env:v=>change(()=>S.env=+v),
-  mid:()=>change(()=>S.lock=midnight()),tune:v=>{change(()=>S.tune=+v);playTune(+v)}};
+  mid:()=>change(()=>S.lock=midnight()),tune:v=>{change(()=>S.tune=+v);playTune(+v)},hush:()=>stopTune(),nosong:()=>change(()=>S.song=''),
+  song:()=>{const v=songOf($('songIn').value);if(!v)return toast('ใช้ลิงก์เพลงจาก YouTube หรือลิงก์เพลงเดี่ยวจาก Spotify');stopTune();change(()=>S.song=v)}};
   for(const k in d)if(h[k])return h[k](d[k])};
 let typing='',polaroid=false,stkCat=0;
 $('panel').addEventListener('input',e=>{const i=e.target.id,key={date:'date',to:'to',from:'from',msg:'msg',giftIn:'gift'}[i];
@@ -604,7 +619,8 @@ $('tryIt').onclick=async()=>{$('dlg').close();receive(await decode(code),true)};
 
 /* ---------- เปิดซอง ---------- */
 let R,tick;
-function receive(s,preview){R=s;clearInterval(tick);show('read');$('backEdit').hidden=!preview;$('scene').hidden=false;$('done').hidden=true;
+function songBox(s,auto){const b=$('songBox');b.hidden=!s;b.innerHTML=s?player(s,auto)+`<a href="${songURL(s)}" target="_blank" rel="noopener">เปิดเพลงใน ${s[0]==='y'?'YouTube':'Spotify'}</a>`:''}
+function receive(s,preview){R=s;songBox('');clearInterval(tick);show('read');$('backEdit').hidden=!preview;$('scene').hidden=false;$('done').hidden=true;
   $('rTitle').textContent=`มีซองปีใหม่ถึง ${s.to||'คุณ'}`;const E=envelope($('rEnv'),s,false);let opened=false;
   const say=()=>{const left=s.lock-Date.now();if(left<=0){clearInterval(tick);$('say').textContent='แตะตราครั่งเพื่อเปิดซอง';return}
     const t=Math.ceil(left/1000),d=Math.floor(t/86400),p=n=>String(n).padStart(2,'0');$('say').innerHTML=`<div class="count">${d?d+' วัน ':''}${p(Math.floor(t/3600)%24)}:${p(Math.floor(t/60)%60)}:${p(t%60)}</div>เปิดได้ ${esc(when(s.lock))}`+(preview?'<br><button id="skip" style="margin-top:12px">ข้ามเวลาเพื่อดูตัวอย่าง</button>':'')};
@@ -612,8 +628,8 @@ function receive(s,preview){R=s;clearInterval(tick);show('read');$('backEdit').h
   $('say').onclick=e=>{if(e.target.id==='skip'){s.lock=0;say()}};
   say();if(s.lock>Date.now())tick=setInterval(say,1000);
   E.el.onclick=()=>{if(opened)return;if(s.lock>Date.now()){E.el.classList.remove('shake');void E.el.offsetWidth;E.el.classList.add('shake');return}
-    opened=true;$('say').textContent='';E.open();playTune(s.tune);setTimeout(confetti,calm?0:1100);
-    setTimeout(()=>{if(view!=='read'||R!==s)return;$('scene').hidden=true;$('done').hidden=false;$('dTitle').textContent=`จาก ${s.from||'คนที่คิดถึงคุณ'}`;flipCard($('big'),s,1400);$('plain').textContent=`ถึง ${s.to} ${s.msg} จาก ${s.from}`;$('play').hidden=!s.tune;bouquet($('flowers'),s.flw);$('ticket').hidden=!s.gift;if(s.gift)scratch(s.gift);scrollTo(0,0)},calm?300:3600)}}
+    opened=true;$('say').textContent='';E.open();s.song?stopTune():playTune(s.tune);setTimeout(confetti,calm?0:1100);
+    setTimeout(()=>{if(view!=='read'||R!==s)return;$('scene').hidden=true;$('done').hidden=false;$('dTitle').textContent=`จาก ${s.from||'คนที่คิดถึงคุณ'}`;flipCard($('big'),s,1400);$('plain').textContent=`ถึง ${s.to} ${s.msg} จาก ${s.from}`;$('play').hidden=!s.tune;songBox(s.song,true);bouquet($('flowers'),s.flw);$('ticket').hidden=!s.gift;if(s.gift)scratch(s.gift);scrollTo(0,0)},calm?300:3600)}}
 function bouquet(h,f){h.innerHTML=f.length?`<div class="bouquet" role="img" aria-label="ช่อดอกไม้ ${f.map(k=>FNAMES[k]).join(' ')}">${f.map((k,i)=>`<img alt="" src="${flwURL(k)}" style="--r:${f.length>1?-24-f.length*.6+(48+f.length*1.2)*i/(f.length-1):0}deg;top:${f.length>5?[26,-14,8][i%3]:i%2?0:14}px">`).join('')}<img class="wrapimg" alt="" src="img/wrap.webp"></div>`:''}
 $('again').onclick=()=>{stopTune();receive(R,!$('backEdit').hidden)};
 function scratch(t){$('gift').textContent=t;const c=$('scr'),x=c.getContext('2d');c.hidden=false;$('reveal').hidden=false;c.width=c.clientWidth*2;c.height=c.clientHeight*2;
@@ -622,10 +638,10 @@ function scratch(t){$('gift').textContent=t;const c=$('scr'),x=c.getContext('2d'
   const end=()=>{c.hidden=true;$('reveal').hidden=true};$('reveal').onclick=end;
   c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);last=pos(e)};c.onpointerup=()=>last=null;
   c.onpointermove=e=>{if(!last)return;const p=pos(e);x.beginPath();x.moveTo(...last);x.lineTo(...p);x.stroke();n+=Math.hypot(p[0]-last[0],p[1]-last[1]);last=p;if(n*52>c.width*c.height*1.3)end()}}
-$('play').onclick=()=>out?stopTune():playTune(R.tune);
+$('play').onclick=()=>{if(out)return stopTune();songBox(R.song);playTune(R.tune)};
 $('saveR').onclick=()=>saveImage(R);
-$('backEdit').onclick=()=>{stopTune();clearInterval(tick);R=null;edit('text')};
-$('reply').onclick=()=>{stopTune();const s=blank();s.to=R.from||s.to;s.from=R.to||s.from;s.msg='ได้รับการ์ดแล้ว ขอบคุณมากนะ\nสวัสดีปีใหม่เช่นกัน';if($('backEdit').hidden){past=[];next=[];S=s;try{history.replaceState(null,'',location.pathname+location.search)}catch{}edit('text')}else toast('ผู้รับจะเริ่มทำการ์ดตอบคุณได้จากปุ่มนี้')};
+$('backEdit').onclick=()=>{stopTune();songBox('');clearInterval(tick);R=null;edit('text')};
+$('reply').onclick=()=>{stopTune();songBox('');const s=blank();s.to=R.from||s.to;s.from=R.to||s.from;s.msg='ได้รับการ์ดแล้ว ขอบคุณมากนะ\nสวัสดีปีใหม่เช่นกัน';if($('backEdit').hidden){past=[];next=[];S=s;try{history.replaceState(null,'',location.pathname+location.search)}catch{}edit('text')}else toast('ผู้รับจะเริ่มทำการ์ดตอบคุณได้จากปุ่มนี้')};
 
 /* ---------- เริ่ม ---------- */
 function edit(t='photo'){tab=t;side=t==='text'?1:0;sel=-1;cur=0;show('edit');panel();paint()}
