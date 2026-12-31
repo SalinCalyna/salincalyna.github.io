@@ -8,6 +8,23 @@ const ln=(d,c,w=6)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}
 const P=(d,c)=>`<path fill="${c}" d="${d}"/>`;
 const nose=(x,y,c='#4a2c20')=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="6" fill="${c}" stroke="none"/>`;
 const S={
+ /* วินเทจ */
+ gramo:['แผ่นเสียงและลำโพงทอง',P('M84 104C60 92 34 60 40 26q34-14 62 8q22 20 10 68z','#c39a4c')+P('M40 26q34-14 62 8q-10 26-34 24T40 26z','#7a5a24')+ln('M56 38L96 92M76 34l28 58','#8a6a2e',4)+ln('M98 100q24 6 26 30','#8a6a2e',9)+el(96,136,56,13,'#241a16')+el(96,134,18,5,'#a5483c')+P('M34 142h124v32H34z','#7b4a2a')+ln('M46 158h100','#c39a4c',5)+ln('M158 156h18v-14','#8a6a2e',6)],
+ camera:['กล้องโบราณ',P('M58 46h52v20H58z','#5b4636')+P('M26 62h148v96H26z','#3a2c25')+P('M26 62h148v24H26z','#c9b48a')+el(100,116,38,38,'#c9b48a')+el(100,116,28,28,'#241a16')+el(100,116,15,15,'#4f6a72')+el(92,108,6,6,'#e9dfc4')+P('M136 68h26v14h-26z','#e9dfc4')+el(46,74,7,7,'#a5483c')],
+ typew:['พิมพ์ดีด',P('M56 22h88v50H56z','#f3e6c8')+ln('M66 36h66M66 48h52M66 60h60','#6b5847',3)+P('M34 66h132v20H34z','#241a16')+P('M44 86h112l18 74H26z','#3f5b50')+[0,1,2].map(r=>[0,1,2,3,4,5].map(i=>el(54+i*18.4-r*2+(r%2)*3,104+r*18,6.5,6.5,'#f3e6c8')).join('')).join('')],
+ radio:['วิทยุเก่า',P('M30 164V84q0-54 70-54t70 54v80z','#8a5530')+P('M46 118V86q0-40 54-40t54 40v32z','#d8bd84')+ln('M64 112V66M82 114V56M100 114V52M118 114V56M136 112V66','#8a5530',5)+P('M52 126h96v14H52z','#f3e6c8')+ln('M96 128v10','#a5483c',4)+el(62,152,7,7,'#c39a4c')+el(138,152,7,7,'#c39a4c')],
+ phone:['โทรศัพท์หมุน',P('M26 62q74-52 148 0l-8 30q-20 6-34-8q-32-10-64 0q-14 14-34 8z','#241a16')+P('M62 92h76l26 74H36z','#3a2c25')+el(100,128,31,31,'#c39a4c')+[0,1,2,3,4,5,6,7].map(i=>el(100+21*Math.cos(i*.72+.6),128+21*Math.sin(i*.72+.6),4.6,4.6,'#241a16')).join('')+el(100,128,10,10,'#f3e6c8')],
+ oldkey:['กุญแจโบราณ',`<g fill="none" stroke="#b08a42" stroke-width="11"><circle cx="80" cy="52" r="18"/><circle cx="120" cy="52" r="18"/><circle cx="100" cy="30" r="14"/></g>`+P('M94 66h12v108H94z','#b08a42')+P('M106 136h30v12h-14v8h14v14h-30z','#b08a42')+P('M86 72h28v9H86z','#8a6a2e')],
+ pwatch:['นาฬิกาพก',`<circle cx="100" cy="30" r="13" fill="none" stroke="#b08a42" stroke-width="7"/>`+P('M91 42h18v14H91z','#b08a42')+el(100,112,60,60,'#b08a42')+el(100,112,48,48,'#f3e6c8')+[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<path d="M100 70v${i%3?6:11}" stroke="#3a2c25" stroke-width="4" transform="rotate(${i*30} 100 112)"/>`).join('')+ln('M100 112V80M100 112L86 88','#3a2c25',5)],
+ stampold:['แสตมป์กุหลาบ',`<path fill="#f3e6c8" stroke="#8a7350" stroke-width="2" d="M36 24${'q6 8 12 0'.repeat(10)}v0${'q-8 6 0 12'.repeat(12)}${'q-6-8-12 0'.repeat(10)}${'q8-6 0-12'.repeat(12)}z"/>`+P('M50 40h92v116H50z','#a5483c')+el(96,88,28,28,'#f3e6c8')+el(96,88,19,19,'#d98f7c')+ln('M88 84q8-12 16 0t-14 10M84 94q12 12 24-2','#a5483c',4)+ln('M96 116v26M96 130q14-12 20-4M96 134q-14-12-20-4','#f3e6c8',5)],
+ postmark:['ตราประทับ',`<g fill="none" stroke="#4a3a52" stroke-width="5"><circle cx="78" cy="100" r="50"/><circle cx="78" cy="100" r="33"/></g><g fill="#4a3a52" stroke="none" font-family="Chonburi,serif" text-anchor="middle"><text x="78" y="98" font-size="20">๑ ม.ค.</text><text x="78" y="118" font-size="17">๒๕๗๐</text></g>`+ln('M130 74q12-10 24 0t24 0M132 92q12-10 24 0t24 0M132 110q12-10 24 0t24 0M130 128q12-10 24 0t24 0','#4a3a52',5)],
+ ticket:['ตั๋วรถไฟ',P('M22 64h156v26a12 12 0 0 0 0 24v26H22v-26a12 12 0 0 0 0-24z','#d8bd84')+`<path d="M38 74h124v56H38z" fill="none" stroke="#7b2a27" stroke-width="4"/><g fill="#7b2a27" stroke="none" font-family="Chonburi,serif" text-anchor="middle"><text x="100" y="100" font-size="22">ไปปีใหม่</text><text x="100" y="121" font-size="14">เที่ยวเดียว ๒๕๗๐</text></g>`],
+ swallow:['นกนางแอ่น',P('M30 78q34-30 58 6q30-50 88-56q-28 28-42 62l40 34q-34-6-52-10l-4 48q-14-26-24-44q-34 4-50-26z','#33505a')+P('M46 92q26 14 48 12q18-4 24-22q-34 18-72 10z','#e9d8b4')+el(52,84,4,4,'#241a16')+P('M30 78l-14 8 18 6z','#c39a4c')],
+ vinyl:['แผ่นเสียง',el(100,100,74,74,'#241a16')+`<g fill="none" stroke="#5a4a40" stroke-width="2"><circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="54"/><circle cx="100" cy="100" r="44"/></g>`+el(100,100,30,30,'#a5483c')+el(100,100,6,6,'#f3e6c8')+ln('M80 88h40M84 114h32','#f3e6c8',3)+ln('M48 62q16-20 38-26','#8a7a6c',5)],
+ teacup:['ถ้วยชา',ln('M88 44q-10-10 0-22M110 44q-10-10 0-22','#b8a27c',6)+`<path d="M142 78q32-4 28 20t-36 20" fill="none" stroke="#e9dcc0" stroke-width="11"/>`+P('M42 62h112q-4 70-56 70t-56-70z','#f3e6c8')+el(98,62,56,11,'#8a5530')+el(98,152,72,14,'#e9dcc0')+el(98,148,44,7,'#cdb98f')+el(84,96,11,11,'#a5483c')+el(108,100,9,9,'#c98a7c')+ln('M66 104q8-12 14-6M122 106q8-10 10-14','#55705a',5)],
+ balloonv:['บอลลูน',P('M100 16c46 0 66 34 58 66q-8 30-40 52H82Q50 112 42 82C34 50 54 16 100 16z','#d8bd84')+P('M100 16c20 0 28 34 24 66q-4 30-14 52H90q-10-22-14-52C72 50 80 16 100 16z','#a5483c')+P('M52 46q-14 18-10 36q8 30 40 52Q56 96 52 46zM148 46q14 18 10 36q-8 30-40 52q26-38 30-88z','#3f5b50')+ln('M84 136l4 20M116 136l-4 20','#5b4030',3)+P('M84 154h32v24H84z','#8a5530')],
+ bike:['จักรยาน',`<g fill="none" stroke="#3a2c25" stroke-width="7"><circle cx="52" cy="124" r="32"/><circle cx="148" cy="124" r="32"/></g>`+ln('M52 124l28-46h52l16 46M80 78l20 46h-48M132 78l-32 46M80 78l-6-16M132 78l-6-24h18','#7b2a27',7)+ln('M62 60h24','#3a2c25',10)+P('M126 56h38v24h-38z','#c39a4c')+el(136,48,9,9,'#c98a7c')+el(152,46,9,9,'#a5483c')],
+ labelv:['ป้ายด้วยรัก',P('M30 70l18-18h104l18 18v60l-18 18H48l-18-18z','#e9d8b4')+`<path d="M40 74l12-12h96l12 12v52l-12 12H52l-12-12z" fill="none" stroke="#3f5b50" stroke-width="4"/><g fill="#7b2a27" stroke="none" font-family="Chonburi,serif" text-anchor="middle"><text x="100" y="104" font-size="28">ด้วยรัก</text></g><path d="M72 120q28 10 56 0" fill="none" stroke="#3f5b50" stroke-width="4"/>`],
  /* สัตว์ */
  bear:['หมี',el(54,56,24,24,'#c98d56')+el(146,56,24,24,'#c98d56')+el(54,56,12,12,'#f3c9a0')+el(146,56,12,12,'#f3c9a0')+el(100,106,68,62,'#d79c64')+el(100,128,30,22,'#fbe6cc')+face(100,104,1.1)+nose(100,112)],
  bunny:['กระต่าย',el(72,48,17,42,'#fff7f2',-8)+el(128,48,17,42,'#fff7f2',8)+el(72,50,8,30,'#ffc2cc',-8)+el(128,50,8,30,'#ffc2cc',8)+el(100,120,62,54,'#fff7f2')+face(100,114,1.05,'w')+nose(100,117,'#f07a92')],
@@ -72,7 +89,8 @@ const S={
  cactus:['กระบองเพชร',P('M42 96q0-14 12-14t12 14v14h14V60q0-24 20-24t20 24v64h14v-16q0-14 12-14t12 14v20q0 14-14 14h-24v14H80v-22H56q-14 0-14-14z','#6db56a')+P('M60 142h80l-10 38H70z','#e58a5c')+el(100,34,12,10,'#ff8fa8')+face(100,96,.62)],
  shell:['ดาวทะเล',star(100,104,76,'#ffb07a')+face(100,104,.95)]};
 /* หมวดในถาดสติกเกอร์ */
-const CATS=[['น่ารัก',['cat','bear','bunny','shiba','panda','cat2','chick','frog','penguin','pig','koala','hamster','fox','goat','elephant']],
+const CATS=[['วินเทจ',['gramo','camera','typew','radio','phone','oldkey','pwatch','stampold','postmark','ticket','swallow','vinyl','teacup','balloonv','bike','labelv']],
+ ['น่ารัก',['cat','bear','bunny','shiba','panda','cat2','chick','frog','penguin','pig','koala','hamster','fox','goat','elephant']],
  ['ปีใหม่',['wreath','bauble','candle','cake','gift','pop','tree','snowman','champagne','firework','disco','hat','clock','lantern','angpao','calendar','bell','garland']],
  ['ความรัก',['heart','bow','letter','hearts','heartface','balloon','teddy','lock','ring','kiss','cupid','bouq']],
  ['ของกิน',['boba','berry','cherry','donut','icecream','toast','egg','peach','orange','avocado','croissant','melon','coffee','shabu']],
@@ -101,6 +119,9 @@ const K={
  ditsy(x,c,w,h,im){const R=rng(41);let n=0;each(w,h,118,150,(X,Y)=>sp(x,im['f_'+c[n++%c.length]],X+(R()-.5)*34,Y-26+(R()-.5)*26,150+R()*36,(R()-.5)*1.5,.92))},
  garden(){},
  corner(x,c,w,h){x.strokeStyle='#c9a35a';x.lineWidth=2.5;x.strokeRect(24,24,w-48,h-48);x.lineWidth=1;x.strokeRect(32,32,w-64,h-64)}};
+K.damask=(x,c,w,h)=>{x.fillStyle=c;each(w,h,118,104,(X,Y)=>{x.save();x.translate(X,Y);for(const s of[1,-1]){x.save();x.scale(s,1);x.beginPath();x.moveTo(0,-46);x.bezierCurveTo(20,-30,18,-12,0,-4);x.moveTo(3,2);x.bezierCurveTo(34,-22,48,-2,34,12);x.bezierCurveTo(28,18,20,10,26,3);x.bezierCurveTo(14,2,8,8,3,16);x.moveTo(2,20);x.bezierCurveTo(24,18,30,34,14,44);x.bezierCurveTo(16,34,8,30,2,34);x.moveTo(8,-14);x.bezierCurveTo(24,-34,42,-28,36,-14);x.bezierCurveTo(28,-20,18,-16,8,-8);x.fill();x.restore()}x.beginPath();x.arc(0,-1,4,0,7);x.arc(0,50,3.4,0,7);x.fill();x.restore()})};
+K.ledger=(x,c,w,h)=>{x.lineWidth=1.8;x.strokeStyle=c[0];x.beginPath();for(let y=92;y<h;y+=38){x.moveTo(0,y);x.lineTo(w,y)}x.stroke();x.strokeStyle=c[1];x.beginPath();for(const X of[52,58,w-190,w-108,w-102]){x.moveTo(X,0);x.lineTo(X,h)}x.stroke()};
+K.deco=(x,c,w,h)=>{x.strokeStyle=c;for(let r=0,Y=0;Y<h+70;Y+=35,r++)for(let X=r%2?70:0;X<=w+70;X+=140)for(let q=66;q>10;q-=13){x.lineWidth=q===66?3:1.6;x.beginPath();x.arc(X,Y,q,Math.PI,0);x.stroke()}};
 /* ดอกไม้ที่วางทับขอบรูปได้ ด้านเขียนเว้นที่ให้ชื่อและข้อความ */
 const OVER={
  garden(x,c,w,h,im,side){const R=rng(77),n=17;for(let i=0;i<n;i++){const X=(i+.5)*w/n+(R()-.5)*24,Y=h-85-R()*62,r=(R()-.5)*.34;if(!side||X>400)sp(x,im['f_'+c[i%c.length]],X,Y,205,r)}},
@@ -127,5 +148,11 @@ const PAPERS=[
  ['สตรอว์เบอร์รี','#fff0ee','stk',['berry','heart','berry','cherry'],1],
  ['แก๊งสัตว์','#eef5e2','stk',['bear','bunny','panda','shiba','cat2','chick','frog'],1],
  ['ขนมหวาน','#fdeef4','stk',['donut','icecream','boba','cake'],1],
- ['คริสต์มาส','#2f5b46','stk',['tree','snowman','gift','bell','star'],1]];
-return{S,CATS,K,OVER,PAPERS,FL:{rosewhite:'กุหลาบขาว',roseyellow:'กุหลาบเหลือง',roselilac:'กุหลาบม่วง',sunflower:'ทานตะวัน',ranunculus:'รานังคูลัส',anemone:'แอนนีโมนี',carnation:'คาร์เนชัน',lily:'ลิลลี่',hydrangea:'ไฮเดรนเยีย',sakura:'ซากุระ',cosmos:'คอสมอส',poppy:'ป๊อปปี้',tulipyellow:'ทิวลิปเหลือง',gypso:'ยิปโซ',euca:'ยูคาลิปตัส'}}})();
+ ['คริสต์มาส','#2f5b46','stk',['tree','snowman','gift','bell','star'],1],
+ ['ดามัสก์เขียว','#2c4a40','damask','#44655a'],
+ ['ดามัสก์แดง','#6b2523','damask','#873c36'],
+ ['วอลเปเปอร์เก่า','#e3d0a0','damask','#c9b07c'],
+ ['สมุดบัญชีเก่า','#efe0b8','ledger',['#b9c3b2','#c98a7c']],
+ ['อาร์ตเดโค','#20302f','deco','#a8874a',1]];
+const VPAPER=5;
+return{S,CATS,VPAPER,VKEYS:new Set(CATS[0][1]),K,OVER,PAPERS,FL:{rosewhite:'กุหลาบขาว',roseyellow:'กุหลาบเหลือง',roselilac:'กุหลาบม่วง',sunflower:'ทานตะวัน',ranunculus:'รานังคูลัส',anemone:'แอนนีโมนี',carnation:'คาร์เนชัน',lily:'ลิลลี่',hydrangea:'ไฮเดรนเยีย',sakura:'ซากุระ',cosmos:'คอสมอส',poppy:'ป๊อปปี้',tulipyellow:'ทิวลิปเหลือง',gypso:'ยิปโซ',euca:'ยูคาลิปตัส'}}})();

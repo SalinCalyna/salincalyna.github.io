@@ -13,6 +13,8 @@ const SONGS={
   mel:'72:.5 76:.5 79:.5 76:.5 84:1 79:1|81:.5 79:.5 76:.5 79:.5 76:2|77:.5 81:.5 84:.5 81:.5 79:.5 77:.5 72:1|74:.5 79:.5 83:.5 79:.5 74:2|72:.5 76:.5 79:.5 76:.5 84:1 86:1|88:.5 86:.5 84:.5 81:.5 76:2|77:.5 79:.5 81:1 84:1 81:1|79:.5 77:.5 74:.5 71:.5 79:2|81:1 81:.5 84:.5 81:1 77:1|79:1 79:.5 83:.5 79:1 74:1|76:.5 79:.5 83:1 79:1 76:1|84:.5 83:.5 81:.5 79:.5 76:2|77:.5 76:.5 74:.5 77:.5 81:1 77:1|79:.5 77:.5 74:.5 79:.5 83:2|84:.5 79:.5 76:.5 79:.5 84:2|72:1 76:1 84:2'},
  9:{name:'Jingle Bells',bpm:132,lead:'bell',kit:3,ch:'C C C C F C Dm G C C C C F C G C',
   mel:'76:1 76:1 76:2|76:1 76:1 76:2|76:1 79:1 72:1.5 74:.5|76:4|77:1 77:1 77:1.5 77:.5|77:1 76:1 76:1 76:.5 76:.5|76:1 74:1 74:1 76:1|74:2 79:2|76:1 76:1 76:2|76:1 76:1 76:2|76:1 79:1 72:1.5 74:.5|76:4|77:1 77:1 77:1.5 77:.5|77:1 76:1 76:1 76:.5 76:.5|79:1 79:1 77:1 74:1|72:4'},
+ 11:{name:'The Entertainer',bpm:84,lead:'piano',kit:0,cb:2,ch:'C C C F C C G G C C C F C G C C C C C F C C G G F C Dm G C G C C',
+  mel:'76:.25 84:.5 76:.25 84:.5 76:.25 84:1.25 84:.25 86:.25 87:.25 88:.25|84:.25 86:.25 88:.5 83:.25 86:.5 84:1 -:.25 74:.25 75:.25 76:.25 -:.25|76:.25 84:.5 76:.25 84:.5 76:.25 84:1.25 -:.25 81:.25 79:.25 78:.25|81:.25 84:.25 88:.5 86:.25 84:.25 81:.25 86:1.25 74:.25 75:.25 76:.25 -:.25|76:.25 84:.5 76:.25 84:.5 76:.25 84:1.25 84:.25 86:.25 87:.25 88:.25|84:.25 86:.25 88:.5 83:.25 86:.5 84:1.75 84:.25 86:.25|88:.25 84:.25 86:.25 88:.5 84:.25 86:.25 84:.25 88:.25 84:.25 86:.25 88:.5 84:.25 86:.25 84:.25|88:.25 84:.25 86:.25 88:.5 83:.25 86:.5 84:2'},
  10:{name:'Canon ฉบับป๊อป',bpm:92,lead:'pluck',kit:1,cb:2,once:1,ch:'C G Am Em F C F G C G Am Em F C F G C G Am Em F C F G C G Am Em F C F G C C',
   mel:'76:2 74:2|72:2 71:2|69:2 67:2|69:2 71:2|72:2 71:2|69:2 67:2|65:2 64:2|65:2 62:2|72:1 76:1 79:1 77:1|76:1 72:1 76:1 74:1|72:1 69:1 72:1 67:1|65:1 69:1 67:1 65:1|79:.5 76:.25 77:.25 79:.5 76:.25 77:.25 79:.25 67:.25 69:.25 71:.25 72:.25 74:.25 76:.25 77:.25|76:.5 72:.25 74:.25 76:.5 64:.25 65:.25 67:.25 69:.25 67:.25 65:.25 67:.25 64:.25 65:.25 67:.25|65:.5 69:.25 67:.25 65:.5 64:.25 62:.25 64:.25 62:.25 60:.25 62:.25 64:.25 65:.25 67:.25 69:.25|65:.5 69:.25 67:.25 69:.5 71:.25 72:.25 67:.25 69:.25 71:.25 72:.25 74:.25 76:.25 77:.25 79:.25|76:4'}};
 const hz=m=>440*2**((m-69)/12);
@@ -25,6 +27,7 @@ function play(ac,g,t0,n){const s=SONGS[n],q=60/s.bpm,chip=s.lead==='chip';let en
   const lead=(m,t,d)=>{const f=hz(m),v=.3;for(const to of[mix,echo]){const w=to===mix?1:.6;
     if(s.lead==='pluck'){osc('triangle',f,t,Math.min(1.1,d+.35),v*w,to);osc('sine',f*2,t,.25,v*.35*w,to);osc('triangle',f,t,Math.min(.9,d+.2),v*.35*w,to,.006,9)}
     else if(s.lead==='bell'){osc('sine',f,t,d+.7,v*w,to);osc('sine',f*3.01,t,.35,v*.22*w,to);osc('triangle',f*2,t,.5,v*.18*w,to)}
+    else if(s.lead==='piano'){osc('triangle',f,t,d+.35,v*w,to,.003);osc('triangle',f,t,d+.3,v*.6*w,to,.003,14);osc('sine',f*2.01,t,.4,v*.4*w,to,.002);osc('sine',f*4.03,t,.12,v*.2*w,to,.001)}
     else if(s.lead==='kal'){osc('sine',f,t,1.3,v*1.15*w,to,.004);osc('sine',f*5.4,t,.07,v*.3*w,to,.002);osc('triangle',f,t,.4,v*.25*w,to)}
     else{const o=osc('square',f,t,d*.95,v*.34*w,to,.003)}}};
   const kick=t=>{const o=osc('sine',130,t,.26,.62,mix,.003);o.frequency.exponentialRampToValueAtTime(46,t+.11)};
@@ -33,10 +36,10 @@ function play(ac,g,t0,n){const s=SONGS[n],q=60/s.bpm,chip=s.lead==='chip';let en
   for(let r=0;r<(s.once?1:2);r++){let b=0;
     for(const bar of s.mel.split('|'))for(const v of bar.split(' ')){const[m,l]=v.split(':'),d=+l,off=s.sw&&b%1===.5?s.sw:0;if(m!=='-'){lead(+m,t0+(b+off)*q,d*q);if(r&&!chip&&d>=1)osc('sine',hz(+m+12),t0+(b+off)*q,.5,.05,mix)}b+=d}
     ch.forEach((c,i)=>{const[bass,...h]=CH[c],t=t0+i*cb*q;
-      for(const[k,l,o]of cb===2?[[0,1.4,0],[1.5,.4,12]]:s.kit===1?[[0,1.8,0],[2.5,1.2,0]]:[[0,.7,0],[1.5,.4,12],[2,.7,0],[3.5,.4,12]]){osc(chip?'square':'triangle',hz(bass+o-(bass>47?12:0)),t+k*q,l*q+.12,chip?.13:.34,mix)}
-      const hits=s.kit===1?(cb===2?[0,1]:[0,1.5,3]):s.kit===3?[1,3]:[.5,1.5,2.5,3.5];for(const k of hits)h.forEach((m,j)=>{osc(chip?'square':'triangle',hz(m),t+k*q+(s.kit===1?j*.018:0),s.kit===1?q*1.5:.24,chip?.035:.085,mix);if(!chip)osc('sine',hz(m+12),t+k*q,.2,.022,mix)});
+      for(const[k,l,o]of !s.kit?[[0,.5,0],[1,.5,7]]:cb===2?[[0,1.4,0],[1.5,.4,12]]:s.kit===1?[[0,1.8,0],[2.5,1.2,0]]:[[0,.7,0],[1.5,.4,12],[2,.7,0],[3.5,.4,12]]){osc(chip?'square':'triangle',hz(bass+o-(bass>47?12:0)),t+k*q,l*q+.12,chip?.13:.34,mix)}
+      const hits=!s.kit?[.5,1.5]:s.kit===1?(cb===2?[0,1]:[0,1.5,3]):s.kit===3?[1,3]:[.5,1.5,2.5,3.5];for(const k of hits)h.forEach((m,j)=>{osc(chip?'square':'triangle',hz(m),t+k*q+(s.kit===1?j*.018:0),s.kit===1?q*1.5:.24,chip?.035:.085,mix);if(!chip)osc('sine',hz(m+12),t+k*q,.2,.022,mix)});
       if(chip)for(let k=0;k<8;k++)osc('square',hz(h[k%3]+12),t+k*q/2,.09,.03,mix)});
-    for(let k=0;k<b;k++){const t=t0+k*q,B=k%4;if(r===0&&k<4&&s.kit!==3)continue;
+    for(let k=0;k<b;k++){const t=t0+k*q,B=k%4;if(!s.kit||r===0&&k<4&&s.kit!==3)continue;
       if(s.kit===1){if(B===0||B===2)kick(t);if(B%2)clap(t);hat(t,.05);hat(t+(.5+(s.sw||0))*q,.035)}
       else if(s.kit===3){bell(t);bell(t+q/2);if(B%2===0)kick(t);else clap(t)}
       else{kick(t);if(B%2)clap(t);hat(t+q/2,.09);if(r)hat(t+q/4,.03)}}
