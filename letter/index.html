@@ -119,6 +119,7 @@ canvas{display:block}
 .grid.flw{grid-template-columns:repeat(6,minmax(0,1fr))}.grid.flw button{aspect-ratio:.52;padding:3px;border-radius:12px}
 .grid.wide button{aspect-ratio:2.2}
 .grid.wide canvas{width:100%}
+.papers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.papers button{padding:5px 5px 7px;border-radius:12px;border-color:var(--line);font-size:14px;line-height:1.25;display:flex;flex-direction:column;gap:5px;align-items:center}.papers canvas{width:100%;border-radius:7px;display:block}
 .sw{width:44px;height:44px;border-radius:50%;padding:0;border:2px solid var(--line)}
 .sw[aria-pressed=true]{outline:3px solid var(--navy);outline-offset:2px}
 .note{font-size:14px;color:#5a5f7d}
@@ -240,6 +241,7 @@ dialog .stack{display:grid;gap:14px}
 <canvas id="fx" hidden></canvas>
 <input type="file" id="file" accept="image/*" multiple hidden>
 
+<script src="art.js?v=1"></script>
 <script>
 {
 const $=i=>document.getElementById(i), W=1000, H=720, PX=50, PY=48, PW=900, PH=624, GAP=8;
@@ -273,12 +275,15 @@ const FLW={rose:1,blush:1,tulip:1,daisy:1,lavender:1,peony:1};
 const FNAMES={rose:'กุหลาบแดง',blush:'กุหลาบชมพู',tulip:'ทิวลิป',daisy:'เดซี่',lavender:'ลาเวนเดอร์',peony:'พีโอนี'};
 const flwURL=k=>IMG(`f-${k}.webp`);
 const NAMES={wreath:'พวงหรีดคริสต์มาส',bauble:'ลูกบอลประดับ',candle:'เทียน',spark:'ประกาย',star:'ดาว',heart:'หัวใจ',cake:'เค้ก',gift:'ของขวัญ',orange:'ส้ม',cat:'แมว',pop:'พลุกระดาษ',garland:'พวงมาลัย',bow:'โบว์',moon:'พระจันทร์'};
+for(const k in ART.S){NAMES[k]=ART.S[k][0];STK[k]=ART.S[k][1]}
+for(const k in ART.FL){FLW[k]=1;FNAMES[k]=ART.FL[k]}
 const TXT={y70:'2570',y27:'2027',hny:'สวัสดีปีใหม่',rich:'เฮงๆ รวยๆ'};
 const stkSVG=k=>svgURL(`<defs><filter id="h" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g stroke="#fff" stroke-width="24" stroke-linejoin="round" stroke-linecap="round">${STK[k].replace(/ stroke(-width)?="[^"]*"/g,'')}</g><g filter="url(#h)" stroke="#5b4030" stroke-width="3" stroke-linejoin="round">${STK[k]}</g>`);
 const WAX=['#9d1a26','#d0707f','#c79a45','#33446f'],MOTIF=['ดาว','หัวใจ','กุหลาบ','ดอกลิลลี่'];
 const sealURL=(m=0,w=0)=>IMG(`seal-${m}-${w}.webp`);
 const TAPES=[['#f58ca0','#ffd3da','s'],['#6fa4e8','#dbe9ff','c'],['#ffc93c','#fff0bd','d'],['#7dbb7a','#dff2d8','s'],['#fff','#c9202b','d'],['#1d2a5c','#ffc93c','d']];
 const PAPERS=[['ขาว','#fdfbf6'],['ชมพู','#ffdfe4','d','#f9bcc7'],['ฟ้าตาราง','#e4efff','g','#bcd3f5'],['เนย','#fff1c4','s','#ffe59a'],['แดง','#a92a33','d','#c0525a'],['กรมท่า','#26345c','d','#4a5a8c'],['กราฟ','#fffdf8','q',['#dbe6f0','#b7cde2']]],GRAPH=6;
+PAPERS.push(...ART.PAPERS);
 /* กระดาษด้านเขียนเลือกแยกจากด้านรูปได้ ลิงก์เก่าที่ไม่มีค่านี้ใช้กระดาษเดียวกับด้านหน้า */
 const paperOf=(s,side)=>side&&s.back>=0?s.back:s.paper;
 const ENVS=[['ขาว','#fbf8f2','#f1ece3','#d9d0c2','#dcc49c'],['ชมพู','#f8d9dc','#f1cbd0','#d9aab1','#f7ead6'],['คราฟต์','#d3aa78','#c79c69','#a47a49','#f3e6cf'],['ฟ้าหม่น','#c9d8e2','#bccdd9','#97adbc','#f3e6cf']];
@@ -325,7 +330,8 @@ function photoCell(p,lay,filt){
       else{a[i]=a[i]*.75+62;a[i+1]=a[i+1]*.76+34;a[i+2]=a[i+2]*.76+46}}
     x.putImageData(d,0,0)}
   if(cellCache.size>60)cellCache.clear(); cellCache.set(key,c); return c}
-function pattern(x,kind,col,w,h){x.fillStyle=x.strokeStyle=col;
+function pattern(x,kind,col,w,h,side){x.fillStyle=x.strokeStyle=typeof col==='string'?col:'#000';
+  if(ART.K[kind]){x.save();const z=!side&&['ditsy','stk','hearts'].includes(kind)?.56:1;x.scale(z,z);ART.K[kind](x,col,w/z,h/z,imgs,side);x.restore();return}
   if(kind==='d')for(let r=0,y=20;y<h;y+=36,r++)for(let i=r%2?38:20;i<w;i+=36){x.beginPath();x.arc(i,y,5,0,7);x.fill()}
   if(kind==='q')for(const[n,lw]of[[0,1.6],[1,2.4]]){x.strokeStyle=col[n];x.lineWidth=lw;x.beginPath();const d=n?125:25;for(let i=d;i<w;i+=d){x.moveTo(i,0);x.lineTo(i,h)}for(let i=d;i<h;i+=d){x.moveTo(0,i);x.lineTo(w,i)}x.stroke()}
   if(kind==='g'){x.lineWidth=2;x.beginPath();for(let i=40;i<w;i+=40){x.moveTo(i,0);x.lineTo(i,h)}for(let i=40;i<h;i+=40){x.moveTo(0,i);x.lineTo(w,i)}x.stroke()}
@@ -355,14 +361,20 @@ function lines(x,text,w){const out=[];for(const para of text.split('\n')){let l=
 /* หมึกต้องอ่านออกบนกระดาษทุกแบบ: คงโทนสีเดิมไว้ แล้วปรับให้อ่อนหรือเข้มจนตัดกับพื้นและลาย */
 const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),lum=c=>c.map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
 const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+/* วาดลายกระดาษครั้งเดียวแล้วเก็บไว้ ลากสติกเกอร์จะได้ไม่กระตุก */
+const sheets=new Map();
+function sheet(i,side){const key=i+'/'+side;let c=sheets.get(key);if(!c){c=mk(1400,Math.round(1400*H/W));const q=c.getContext('2d');q.scale(c.width/W,c.width/W);const[,bg,pk,pc]=PAPERS[i];q.fillStyle=bg;q.fillRect(0,0,W,H);pattern(q,pk,pc,W,H,side);if(sheets.size>5)sheets.delete(sheets.keys().next().value);sheets.set(key,c)}return c}
 /* สีจริงของพื้นหลังทาบเนื้อกระดาษแล้ว */
 let cardTone;const toned=c=>{if(!cardTone&&imgs.card){const q=mk(1,1).getContext('2d');q.drawImage(imgs.card,0,0,1,1);cardTone=[...q.getImageData(0,0,1,1).data].slice(0,3)}return rgb(c).map((v,i)=>Math.round(v*(cardTone?cardTone[i]:255)/255))};
-function readable(ink,paper){const[,bg,,pc]=PAPERS[paper],on=[bg,...[pc||[]].flat()].map(toned),c=rgb(ink),worst=q=>Math.min(...on.map(o=>ratio(q,o)));
-  let best=c;for(let i=0;i<=20&&worst(best)<4.5;i++)for(const t of[255,18]){const q=c.map(v=>Math.round(v+(t-v)*i/20));if(worst(q)>worst(best))best=q}
+const grounds=p=>{const[,bg,,pc,busy]=PAPERS[p],B=toned(bg);return[B,...[pc||[]].flat().filter(v=>v[0]==='#').map(v=>toned(v).map((q,i)=>busy?q*.2+B[i]*.8:q))]};
+function readable(ink,paper){const on=grounds(paper),c=rgb(ink),worst=q=>Math.min(...on.map(o=>ratio(q,o)));
+  let best=c;for(let i=0;i<=20&&worst(best)<5.5;i++)for(const t of[255,18]){const q=c.map(v=>Math.round(v+(t-v)*i/20));if(worst(q)>worst(best))best=q}
   return`rgb(${best})`}
 function draw(cv,s,side,sel){
   const x=cv.getContext('2d'),k=cv.width/W;x.setTransform(k,0,0,k,0,0);
-  const[,bg,pk,pc]=PAPERS[paperOf(s,side)];x.fillStyle=bg;x.fillRect(0,0,W,H);if(pk)pattern(x,pk,pc,W,H);
+  const pi=paperOf(s,side),[,bg,pk,pc,busy]=PAPERS[pi];x.fillStyle=bg;x.fillRect(0,0,W,H);if(pk)x.drawImage(sheet(pi,side),0,0,W,H);
+  /* ลายที่เป็นรูปจะจางลงใต้ข้อความ ตัวหนังสือจึงเด่นกว่าเสมอ */
+  if(side&&busy){const g=x.createRadialGradient(W*.42,H*.45,120,W*.42,H*.45,640);x.save();x.globalAlpha=.82;g.addColorStop(0,bg);g.addColorStop(.55,bg);g.addColorStop(1,bg+'55');x.fillStyle=g;x.fillRect(0,0,W,H);x.restore()}
   if(imgs.card){x.globalCompositeOperation='multiply';x.drawImage(imgs.card,0,0,W,H);x.globalCompositeOperation='source-over'}
   if(!side){
     const[c,r]=LAYS[s.lay],[w,h]=cellSize(s.lay),at=atlas.get(s)?.main,n=at?at.n:s.photos.length;
@@ -383,6 +395,7 @@ function draw(cv,s,side,sel){
     /* แสตมป์ */
     x.save();x.translate(836,38);x.fillStyle='#f2d9dd';x.fillRect(0,0,112,132);x.fillStyle=base;for(let i=0;i<=7;i++){for(const[a,b]of[[i*16,0],[i*16,132]]){x.beginPath();x.arc(a,b,5,0,7);x.fill()}}for(let i=0;i<=8;i++)for(const a of[0,112]){x.beginPath();x.arc(a,i*16.5,5,0,7);x.fill()}
     x.fillStyle='#c9202b';x.fillRect(12,12,88,108);if(imgs.s_star)x.drawImage(imgs.s_star,22,14,68,68);x.fillStyle='#fff';x.font='26px Chonburi,serif';x.textAlign='center';x.fillText('2570',56,108);x.restore()}
+  if(ART.OVER[pk]){x.save();x.shadowColor='#2a160659';x.shadowBlur=7*k;x.shadowOffsetY=4*k;ART.OVER[pk](x,pc,W,H,imgs,side);x.restore()}
   for(const o of s.items)if(o.f===side)item(x,o,s);
   x.lineCap=x.lineJoin='round';
   for(const l of s.ink2)if(l.f===side){x.strokeStyle=side?readable(INKS[l.c],paperOf(s,1)):INKS[l.c];x.lineWidth=l.w;x.beginPath();x.moveTo(l.p[0],l.p[1]);if(l.p.length<4)x.lineTo(l.p[0]+.1,l.p[1]);for(let i=2;i<l.p.length;i+=2)x.lineTo(l.p[i],l.p[i+1]);x.stroke()}
@@ -392,7 +405,7 @@ function draw(cv,s,side,sel){
 function envelope(host,s,open){
   const a=ENVS[s.env][1];
   host.innerHTML=`<div class="env${open?' open':''}"><div class="back"><img class="r" alt="" src="${tint('env-back',a)}"></div>
-  <canvas class="card" width="1200" height="864"></canvas>${(s.flw||[]).map((k,i)=>{const[x,q,b]=[[-3,-14],[84,14],[21,-9,1],[60,9,1],[41,0,1]][i];return`<img class="fl${b?' b':''}" alt="" src="${flwURL(k)}" style="left:${x}%;--r:${q}deg">`}).join('')}
+  <canvas class="card" width="1200" height="864"></canvas>${(s.flw||[]).map((k,i)=>{const[x,q,b]=[[-3,-14],[84,14],[21,-9,1],[60,9,1],[41,0,1],[4,-17,1],[76,16,1],[32,-5,1],[51,5,1]][i];return`<img class="fl${b?' b':''}" alt="" src="${flwURL(k)}" style="left:${x}%;--r:${q}deg">`}).join('')}
   <div class="pocket"><img class="r" alt="" src="${tint('env-front',a)}"></div>
   <div class="addr"><b>To ${esc(s.to)}</b>from ${esc(s.from)}</div>
   <div class="flap"><img class="r out" alt="" src="${tint('flap-out',a)}"><img class="r in" alt="" src="${tint('flap-in',a)}"></div>
@@ -430,7 +443,7 @@ const idx=(v,a)=>Math.floor(clamp(v,0,a.length-1));
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 function clean(o){ /* ลิงก์มาจากคนอื่น จึงรับเฉพาะค่าที่รู้จัก */
   return{date:str(o.date,30),to:str(o.to,30),from:str(o.from,30),msg:str(o.msg,280),gift:str(o.gift,60),font:idx(o.font,FONTS),ink:idx(o.ink,INKS),paper:idx(o.paper,PAPERS),back:Number.isInteger(o.back)&&has(PAPERS,o.back)?o.back:-1,env:idx(o.env,ENVS),tune:idx(o.tune,TUNES),
-  seal:idx(o.seal,MOTIF),wax:idx(o.wax,WAX),flw:(Array.isArray(o.flw)?o.flw:[]).filter(k=>typeof k==='string'&&has(FLW,k)).slice(0,5),
+  seal:idx(o.seal,MOTIF),wax:idx(o.wax,WAX),flw:(Array.isArray(o.flw)?o.flw:[]).filter(k=>typeof k==='string'&&has(FLW,k)).slice(0,9),
   lay:has(LAYS,o.lay)?+o.lay:8,filt:FILT.some(f=>f[0]===o.filt)?o.filt:'bw',lock:clamp(o.lock,0,8e15),
   photos:(Array.isArray(o.photos)?o.photos:[]).slice(0,8).filter(p=>p&&typeof p.id==='string').map(p=>({id:p.id.slice(0,40),x:clamp(p.x,-1,1),y:clamp(p.y,-1,1),z:clamp(p.z,1,4)})),
   items:(Array.isArray(o.items)?o.items:[]).slice(0,80).filter(i=>i&&(i.t==='s'?has(STK,i.k):i.t==='f'?has(FLW,i.k):i.t==='p'?(typeof i.k==='string'&&i.k.length<40||Number.isInteger(i.k)&&i.k>=0&&i.k<9):i.t==='x'?has(TXT,i.k):i.t==='t'&&has(TAPES,i.k))).map(i=>({f:i.f?1:0,t:i.t,k:i.k,x:clamp(i.x,0,W),y:clamp(i.y,0,H),s:clamp(i.s,.4,3),r:clamp(i.r,-360,360)})),
@@ -487,6 +500,8 @@ const START=['ถึงพ่อแม่|สวัสดีปีใหม่�
 const midnight=()=>new Date(new Date().getFullYear()+1,0,1).getTime();
 const local=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
 const when=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})+' น.';
+const thumbs={},thumb=i=>thumbs[i]||(thumbs[i]=(()=>{const c=mk(200,144),x=c.getContext('2d'),[,,k,q]=PAPERS[i];const g=sheet(i,1),z=ART.OVER[k]||['lace','airmail','clouds','water','marble'].includes(k)?1:k==='q'?.36:.55;x.drawImage(g,0,0,g.width*z,g.height*z,0,0,200,144);if(ART.OVER[k]){x.scale(.2,.2);ART.OVER[k](x,q,W,H,imgs,1)}return c})());
+const PORDER=[GRAPH,...PAPERS.keys()].filter((v,i,a)=>a.indexOf(v)===i).sort((a,b)=>(b===GRAPH)-(a===GRAPH)||(b>GRAPH)-(a>GRAPH)||a-b);
 function panel(){
   $('tabs').innerHTML=STEP[side].map(k=>[k,TABS[k]]).map(([k,v])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${v}</button>`).join('');
   const P=$('panel'),ph=S.photos[cur%S.photos.length];
@@ -495,31 +510,32 @@ function panel(){
    <fieldset><legend>จำนวนช่อง</legend><div class="row">${[1,2,4,8].map(n=>btn(S.lay===n,`data-lay="${n}"`,n)).join('')}</div></fieldset>
    <fieldset><legend>โทนฟิล์ม</legend><div class="row">${FILT.map(f=>btn(S.filt===f[0],`data-filt="${f[0]}"`,f[1])).join('')}</div></fieldset>
    <label>ซูมรูปที่ ${cur%S.photos.length+1}<input type="range" id="zoom" min="100" max="300" value="${ph.z*100}"></label>${own(S)&&S.photos.length>1?'<button data-rm>เอารูปนี้ออก</button>':''}<p class="note">แตะช่องบนการ์ดเพื่อเลือกรูป</p><button data-pol>แปะรูปโพลารอยด์เพิ่ม</button>`,
-  flower:()=>`<fieldset><legend>ดอกไม้ในซอง ${S.flw.length} จาก 5 ดอก</legend><div class="grid flw">${Object.keys(FLW).map(k=>`<button data-fl="${k}" aria-label="ใส่${FNAMES[k]}ในซอง"><img src="${flwURL(k)}" alt=""></button>`).join('')}</div></fieldset>${S.flw.length?`<div class="row">${S.flw.map((k,i)=>`<button data-unfl="${i}" aria-label="เอา${FNAMES[k]}ออก">${FNAMES[k]} ✕</button>`).join('')}</div>`:''}<p class="note">ดอกไม้จะโผล่ขึ้นมาพร้อมการ์ดตอนเปิดซอง</p>
+  flower:()=>`<fieldset><legend>ดอกไม้ในซอง ${S.flw.length} จาก 9 ดอก</legend><div class="grid flw">${Object.keys(FLW).map(k=>`<button data-fl="${k}" aria-label="ใส่${FNAMES[k]}ในซอง"><img src="${flwURL(k)}" alt=""></button>`).join('')}</div></fieldset>${S.flw.length?`<div class="row">${S.flw.map((k,i)=>`<button data-unfl="${i}" aria-label="เอา${FNAMES[k]}ออก">${FNAMES[k]} ✕</button>`).join('')}</div>`:''}<p class="note">ดอกไม้จะโผล่ขึ้นมาพร้อมการ์ดตอนเปิดซอง</p>
    <fieldset><legend>แปะดอกไม้บนการ์ด</legend><div class="grid flw">${Object.keys(FLW).map(k=>`<button data-f="${k}" aria-label="แปะ${FNAMES[k]}"><img src="${flwURL(k)}" alt=""></button>`).join('')}</div></fieldset>`,
-  stick:()=>`<button data-pol>แปะรูปโพลารอยด์</button><div class="grid">${Object.keys(STK).map(k=>`<button data-s="${k}" aria-label="${NAMES[k]}"><img src="${stkSVG(k)}" alt=""></button>`).join('')}</div><div class="grid wide" style="grid-template-columns:1fr 1fr">${Object.keys(TXT).map(k=>`<button data-x="${k}">${TXT[k]}</button>`).join('')}</div><p class="note">แตะเพื่อแปะด้านที่เห็นอยู่ ใช้สองนิ้วย่อ ขยาย หรือหมุนได้</p>`,
+  stick:()=>`<div class="row">${[...ART.CATS.map(c=>c[0]),'ข้อความ'].map((n,i)=>btn(stkCat===i,`data-cat="${i}"`,n)).join('')}</div><div class="grid" style="margin-top:10px">${stkCat===5?'':ART.CATS[stkCat][1].map(k=>`<button data-s="${k}" aria-label="${NAMES[k]}"><img src="${stkSVG(k)}" alt=""></button>`).join('')}</div>${stkCat===5?`<div class="grid wide" style="grid-template-columns:1fr 1fr">${Object.keys(TXT).map(k=>`<button data-x="${k}">${TXT[k]}</button>`).join('')}</div>`:''}<button data-pol>แปะรูปโพลารอยด์</button><p class="note">แตะเพื่อแปะด้านที่เห็นอยู่ ใช้สองนิ้วย่อ ขยาย หรือหมุนได้</p>`,
   tape:()=>`<div class="grid wide" style="grid-template-columns:1fr 1fr">${TAPES.map((_,i)=>`<button data-t="${i}" aria-label="เทปลาย ${i+1}"><canvas width="280" height="70"></canvas></button>`).join('')}</div>`,
   pen:()=>`<fieldset><legend>สีปากกา</legend><div class="row">${swatches(pen.c,'pc',INKS)}</div></fieldset><fieldset><legend>ขนาดเส้น</legend><div class="row">${[[4,'บาง'],[8,'กลาง'],[18,'หนา']].map(w=>btn(pen.w===w[0],`data-pw="${w[0]}"`,w[1])).join('')}</div></fieldset><button data-wipe>ลบเส้นด้านนี้ทั้งหมด</button>`,
   text:()=>`<label>วันที่<input type="text" id="date" maxlength="30" value="${esc(S.date)}"></label><label>ถึง<input type="text" id="to" maxlength="30" value="${esc(S.to)}"></label><label>ข้อความ<textarea id="msg" maxlength="280">${esc(S.msg)}</textarea></label><label>จาก<input type="text" id="from" maxlength="30" value="${esc(S.from)}"></label>
    <fieldset><legend>คิดไม่ออก ลองเริ่มจาก</legend><div class="row">${START.map((v,i)=>`<button data-st="${i}">${v.split('|')[0]}</button>`).join('')}</div></fieldset>
    <fieldset><legend>ลายมือ</legend><div class="row">${FONTS.map((f,i)=>btn(S.font===i,`data-font="${i}" style="font-family:${f[1]}"`,f[0])).join('')}</div></fieldset><fieldset><legend>สีหมึก</legend><div class="row">${swatches(S.ink,'ink',INKS)}</div></fieldset>`,
-  paper:()=>`<fieldset><legend>${side?'กระดาษด้านเขียน':'กระดาษด้านรูป'}</legend><div class="row">${side?btn(S.back<0,'data-paper="-1"','เหมือนด้านรูป'):''}${PAPERS.map((p,i)=>btn((side?S.back:S.paper)===i,`data-paper="${i}"`,p[0])).join('')}</div></fieldset>`,
+  paper:()=>`<fieldset><legend>${side?'กระดาษด้านเขียน':'กระดาษด้านรูป'}</legend>${side?`<div class="row" style="margin-bottom:10px">${btn(S.back<0,'data-paper="-1"','เหมือนด้านรูป')}</div>`:''}<div class="papers">${PORDER.map(i=>`<button data-paper="${i}" aria-pressed="${(side?S.back:S.paper)===i}"><canvas width="200" height="144"></canvas>${PAPERS[i][0]}</button>`).join('')}</div></fieldset>`,
   env:()=>`<fieldset><legend>สีซอง</legend><div class="row">${swatches(S.env,'env',ENVS.map(e=>e[1]))}</div></fieldset>
    <fieldset><legend>เปิดซองได้เมื่อไร</legend><label class="check"><input type="checkbox" id="lock" ${S.lock?'checked':''}><span>ล็อกไว้จนถึงเวลาที่ตั้ง</span></label>${S.lock?`<input type="datetime-local" id="lockAt" aria-label="เวลาเปิดซอง" value="${local(S.lock)}"><button data-mid style="margin-top:8px">เที่ยงคืนปีใหม่</button>`:''}</fieldset>
    <label>คูปองขูดในซอง<input type="text" id="giftIn" maxlength="60" value="${esc(S.gift)}" placeholder="เว้นว่างถ้าไม่ใส่"></label>
    <fieldset><legend>เพลงตอนเปิดซอง</legend><div class="row">${TORDER.map(i=>btn(S.tune===i,`data-tune="${i}"`,TUNES[i])).join('')}</div></fieldset>`}[tab]();
+  if(tab==='paper')P.querySelectorAll('canvas').forEach((c,n)=>{const i=PORDER[n],x=c.getContext('2d');x.scale(.2,.2);x.fillStyle=PAPERS[i][1];x.fillRect(0,0,W,H);if(PAPERS[i][2])x.drawImage(thumb(i),0,0,W,H)});
   if(tab==='tape')P.querySelectorAll('canvas').forEach((c,i)=>{const x=c.getContext('2d');x.translate(140,35);tape(x,i)})}
 $('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;sel=-1;stopTune();panel();paint();$('tabs').querySelector('[aria-selected=true]').scrollIntoView({block:'nearest',inline:'center'})};
 const add=o=>change(()=>{if(S.items.length>=80)return toast('แปะได้สูงสุด 80 ชิ้น');S.items.push({f:side,x:(side?560:400)+Math.random()*200,y:(side?500:290)+Math.random()*(side?70:140),s:1,r:Math.round(Math.random()*20-10),...o});sel=S.items.length-1});
 $('panel').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,h={
   add:()=>{polaroid=false;$('file').click()},pol:()=>{if(pols(S).length>=4)return toast('แปะโพลารอยด์ได้สูงสุด 4 รูป');polaroid=true;$('file').click()},
-  fl:v=>S.flw.length<5?change(()=>S.flw.push(v)):toast('ใส่ได้สูงสุด 5 ดอก เอาบางดอกออกก่อน'),unfl:v=>change(()=>S.flw.splice(v,1)),f:v=>add({t:'f',k:v}),cats:()=>change(()=>{S.photos=catPhotos();cur=0}),rm:()=>change(()=>{S.photos.splice(cur%S.photos.length,1);cur=0}),
-  lay:v=>change(()=>S.lay=+v),filt:v=>change(()=>S.filt=v),s:v=>add({t:'s',k:v}),x:v=>add({t:'x',k:v}),t:v=>add({t:'t',k:+v}),
+  fl:v=>S.flw.length<9?change(()=>S.flw.push(v)):toast('ใส่ได้สูงสุด 9 ดอก เอาบางดอกออกก่อน'),unfl:v=>change(()=>S.flw.splice(v,1)),f:v=>add({t:'f',k:v}),cats:()=>change(()=>{S.photos=catPhotos();cur=0}),rm:()=>change(()=>{S.photos.splice(cur%S.photos.length,1);cur=0}),
+  cat:v=>{stkCat=+v;panel()},lay:v=>change(()=>S.lay=+v),filt:v=>change(()=>S.filt=v),s:v=>add({t:'s',k:v}),x:v=>add({t:'x',k:v}),t:v=>add({t:'t',k:+v}),
   pc:v=>{pen.c=+v;panel()},pw:v=>{pen.w=+v;panel()},wipe:()=>change(()=>S.ink2=S.ink2.filter(l=>l.f!==side)),
   st:v=>change(()=>S.msg=START[v].split('|')[1]),font:v=>change(()=>S.font=+v),ink:v=>change(()=>S.ink=+v),paper:v=>change(()=>S[side?'back':'paper']=+v),env:v=>change(()=>S.env=+v),
   mid:()=>change(()=>S.lock=midnight()),tune:v=>{change(()=>S.tune=+v);playTune(+v)}};
   for(const k in d)if(h[k])return h[k](d[k])};
-let typing='',polaroid=false;
+let typing='',polaroid=false,stkCat=0;
 $('panel').addEventListener('input',e=>{const i=e.target.id,key={date:'date',to:'to',from:'from',msg:'msg',giftIn:'gift'}[i];
   if(key){if(typing!==i){mark();typing=i}S[key]=e.target.value;paint()}
   if(i==='zoom'){if(typing!==i){mark();typing=i}S.photos[cur%S.photos.length].z=e.target.value/100;paint()}});
@@ -598,7 +614,7 @@ function receive(s,preview){R=s;clearInterval(tick);show('read');$('backEdit').h
   E.el.onclick=()=>{if(opened)return;if(s.lock>Date.now()){E.el.classList.remove('shake');void E.el.offsetWidth;E.el.classList.add('shake');return}
     opened=true;$('say').textContent='';E.open();playTune(s.tune);setTimeout(confetti,calm?0:1100);
     setTimeout(()=>{if(view!=='read'||R!==s)return;$('scene').hidden=true;$('done').hidden=false;$('dTitle').textContent=`จาก ${s.from||'คนที่คิดถึงคุณ'}`;flipCard($('big'),s,1400);$('plain').textContent=`ถึง ${s.to} ${s.msg} จาก ${s.from}`;$('play').hidden=!s.tune;bouquet($('flowers'),s.flw);$('ticket').hidden=!s.gift;if(s.gift)scratch(s.gift);scrollTo(0,0)},calm?300:3600)}}
-function bouquet(h,f){h.innerHTML=f.length?`<div class="bouquet" role="img" aria-label="ช่อดอกไม้ ${f.map(k=>FNAMES[k]).join(' ')}">${f.map((k,i)=>`<img alt="" src="${flwURL(k)}" style="--r:${f.length>1?-24+48*i/(f.length-1):0}deg;top:${i%2?0:14}px">`).join('')}<img class="wrapimg" alt="" src="img/wrap.webp"></div>`:''}
+function bouquet(h,f){h.innerHTML=f.length?`<div class="bouquet" role="img" aria-label="ช่อดอกไม้ ${f.map(k=>FNAMES[k]).join(' ')}">${f.map((k,i)=>`<img alt="" src="${flwURL(k)}" style="--r:${f.length>1?-24-f.length*.6+(48+f.length*1.2)*i/(f.length-1):0}deg;top:${f.length>5?[26,-14,8][i%3]:i%2?0:14}px">`).join('')}<img class="wrapimg" alt="" src="img/wrap.webp"></div>`:''}
 $('again').onclick=()=>{stopTune();receive(R,!$('backEdit').hidden)};
 function scratch(t){$('gift').textContent=t;const c=$('scr'),x=c.getContext('2d');c.hidden=false;$('reveal').hidden=false;c.width=c.clientWidth*2;c.height=c.clientHeight*2;
   x.fillStyle='#b5aea2';x.fillRect(0,0,c.width,c.height);x.fillStyle='#cac4b8';for(let i=-c.height;i<c.width;i+=44){x.beginPath();x.moveTo(i,c.height);x.lineTo(i+c.height,0);x.lineTo(i+c.height+20,0);x.lineTo(i+20,c.height);x.fill()}
